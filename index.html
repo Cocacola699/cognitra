@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#17191f;--muted:#77808d;--line:#e7eaf0;--paper:#f5f6f8;--blue:#4269e8;--pale:#edf1ff;--green:#27845d;--shadow:0 22px 65px #1a29410d}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif;-webkit-font-smoothing:antialiased}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.wrap{max-width:1160px;padding:0 28px;margin:auto}.top{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px;font:800 19px Manrope;letter-spacing:-.8px}.brand em{font-style:normal;font-weight:500}.mark{width:38px;height:38px;border-radius:12px;background:#191b22;display:grid;place-items:center}.mark svg{width:26px;height:26px}.nav{display:flex;gap:24px;align-items:center;color:#69717e;font-size:13px}.nav button{border:0;background:none;color:inherit}.nav button:hover{color:var(--blue)}.nav .navcta{background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 15px;color:var(--ink)}.view{display:none;min-height:calc(100vh - 150px);padding:62px 0 80px}.view.active{display:block}.eyebrow,.kicker{font-size:10px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--blue)}h1,h2,h3{font-family:Manrope;margin-top:0}h1{font-size:clamp(44px,6vw,72px);line-height:1.04;letter-spacing:-4px;margin:19px 0}h1 span{color:var(--blue)}h2{font-size:clamp(28px,4vw,42px);letter-spacing:-1.8px;margin:10px 0 14px}h3{font-size:16px}.lead{font-size:16px;line-height:1.8;color:var(--muted);max-width:690px}.btn{border:0;border-radius:13px;padding:14px 19px;font-weight:700;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:.2s}.btn:hover{transform:translateY(-2px)}.primary{background:var(--ink);color:white}.light{background:white;border:1px solid var(--line);color:var(--ink)}.bluebtn{background:var(--blue);color:white}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.grid{display:grid;gap:15px}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}.card{background:white;border:1px solid var(--line);border-radius:20px;padding:23px;box-shadow:0 8px 30px #17233d05}.card p{font-size:13px;color:var(--muted);line-height:1.7}.iconbox{width:40px;height:40px;border-radius:13px;background:var(--pale);display:grid;place-items:center;color:var(--blue);font-size:19px;margin-bottom:17px}.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:35px;align-items:center}.heroart{min-height:360px;display:grid;place-items:center;position:relative}.halo{width:315px;height:315px;border-radius:50%;background:radial-gradient(circle at 35% 30%,white,#e4eaff 75%);display:grid;place-items:center;box-shadow:0 28px 70px #4567c51a}.halo .mark{width:108px;height:108px;border-radius:32px}.halo .mark svg{width:76px;height:76px}.float{position:absolute;background:white;border:1px solid var(--line);padding:14px 16px;border-radius:14px;box-shadow:var(--shadow);font-size:12px}.float.one{right:0;top:45px}.float.two{left:0;bottom:40px}.section{padding:48px 0}.sectionhead{text-align:center;max-width:680px;margin:0 auto 30px}.sectionhead p{color:var(--muted);font-size:14px;line-height:1.7}.agegrid{grid-template-columns:repeat(3,1fr)}.age b{display:block;font:700 14px Manrope;margin-bottom:6px}.age small{font-size:11px;color:var(--muted)}.pill{display:inline-flex;border:1px solid var(--line);background:white;border-radius:999px;padding:7px 11px;font-size:11px;color:#687384}.notice{background:#f0f3fa;border-radius:14px;padding:16px;color:#687384;font-size:11px;line-height:1.7}.field{width:100%;border:1px solid var(--line);border-radius:12px;background:white;padding:13px 14px;outline:none;color:var(--ink)}.field:focus{border-color:#9aacf4;box-shadow:0 0 0 3px #4269e814}label{display:block;font-size:12px;font-weight:700;margin:14px 0 7px}.footer{border-top:1px solid var(--line);padding:25px 0;color:#9299a4;font-size:11px}.foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}.hidden{display:none!important}.question{max-width:760px;margin:auto}.progressline{height:5px;background:#e8ebf2;border-radius:9px;overflow:hidden;margin:12px 0 28px}.progressline i{height:100%;display:block;background:var(--blue);transition:width .3s}.pattern{background:#f5f7fb;border:1px solid #edf0f5;border-radius:15px;min-height:105px;display:grid;place-items:center;font-size:26px;letter-spacing:2px;margin:22px 0}.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}.option{padding:14px;text-align:left;border:1px solid var(--line);border-radius:12px;background:white;color:#424956}.option.selected{border-color:var(--blue);background:#f0f3ff;color:#254bc7}.bar{height:6px;background:#edf0f5;border-radius:20px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue)}pre{white-space:pre-wrap;overflow:auto;background:#171a22;color:#e5e9f2;border-radius:14px;padding:18px;font:12px/1.6 ui-monospace,monospace;max-height:600px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif;-webkit-font-smoothing:antialiased}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.wrap{max-width:1160px;padding:0 28px;margin:auto}.top{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px;font:800 19px Manrope;letter-spacing:-.8px}.brand em{font-style:normal;font-weight:500}.mark{width:38px;height:38px;border-radius:12px;background:#191b22;display:grid;place-items:center}.mark svg{width:26px;height:26px}.nav{display:flex;gap:24px;align-items:center;color:#69717e;font-size:13px}.nav button{border:0;background:none;color:inherit}.nav button:hover{color:var(--blue)}.nav .navcta{background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 15px;color:var(--ink)}.view{display:none;min-height:calc(100vh - 150px);padding:62px 0 80px}.view.active{display:block}.eyebrow,.kicker{font-size:10px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--blue)}h1,h2,h3{font-family:Manrope;margin-top:0}h1{font-size:clamp(44px,6vw,72px);line-height:1.04;letter-spacing:-4px;margin:19px 0}h1 span{color:var(--blue)}h2{font-size:clamp(28px,4vw,42px);letter-spacing:-1.8px;margin:10px 0 14px}h3{font-size:16px}.lead{font-size:16px;line-height:1.8;color:var(--muted);max-width:690px}.btn{border:0;border-radius:13px;padding:14px 19px;font-weight:700;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:.2s}.btn:hover{transform:translateY(-2px)}.primary{background:var(--ink);color:white}.light{background:white;border:1px solid var(--line);color:var(--ink)}.bluebtn{background:var(--blue);color:white}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.grid{display:grid;gap:15px}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}.card{background:white;border:1px solid var(--line);border-radius:20px;padding:23px;box-shadow:0 8px 30px #17233d05}.card p{font-size:13px;color:var(--muted);line-height:1.7}.iconbox{width:40px;height:40px;border-radius:13px;background:var(--pale);display:grid;place-items:center;color:var(--blue);font-size:19px;margin-bottom:17px}.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:35px;align-items:center}.heroart{min-height:360px;display:grid;place-items:center;position:relative}.halo{width:315px;height:315px;border-radius:50%;background:radial-gradient(circle at 35% 30%,white,#e4eaff 75%);display:grid;place-items:center;box-shadow:0 28px 70px #4567c51a}.halo .mark{width:108px;height:108px;border-radius:32px}.halo .mark svg{width:76px;height:76px}.float{position:absolute;background:white;border:1px solid var(--line);padding:14px 16px;border-radius:14px;box-shadow:var(--shadow);font-size:12px}.float.one{right:0;top:45px}.float.two{left:0;bottom:40px}.section{padding:48px 0}.sectionhead{text-align:center;max-width:680px;margin:0 auto 30px}.sectionhead p{color:var(--muted);font-size:14px;line-height:1.7}.agegrid{grid-template-columns:repeat(3,1fr)}.age b{display:block;font:700 14px Manrope;margin-bottom:6px}.age small{font-size:11px;color:var(--muted)}.pill{display:inline-flex;border:1px solid var(--line);background:white;border-radius:999px;padding:7px 11px;font-size:11px;color:#687384}.notice{background:#f0f3fa;border-radius:14px;padding:16px;color:#687384;font-size:11px;line-height:1.7}.field{width:100%;border:1px solid var(--line);border-radius:12px;background:white;padding:13px 14px;outline:none;color:var(--ink)}.field:focus{border-color:#9aacf4;box-shadow:0 0 0 3px #4269e814}label{display:block;font-size:12px;font-weight:700;margin:14px 0 7px}.footer{border-top:1px solid var(--line);padding:25px 0;color:#9299a4;font-size:11px}.foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}.hidden{display:none!important}.question{max-width:760px;margin:auto}.progressline{height:5px;background:#e8ebf2;border-radius:9px;overflow:hidden;margin:12px 0 28px}.progressline i{height:100%;display:block;background:var(--blue);transition:width .3s}.pattern{background:#f5f7fb;border:1px solid #edf0f5;border-radius:15px;min-height:105px;display:grid;place-items:center;font-size:26px;letter-spacing:2px;margin:22px 0}.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}.option{padding:14px;text-align:left;border:1px solid var(--line);border-radius:12px;background:white;color:#424956}.option.selected{border-color:var(--blue);background:#f0f3ff;color:#254bc7}.bar{height:6px;background:#edf0f5;border-radius:20px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue)}.reviewitem{border:1px solid var(--line);border-radius:14px;background:#fff;padding:16px}.reviewitem .meta{font-size:11px;color:var(--muted);line-height:1.6}.reviewitem .prompt{font-weight:700;line-height:1.5;margin:10px 0}.reviewitem .answers{font-size:12px;color:#586171;line-height:1.6;margin:8px 0}pre{white-space:pre-wrap;overflow:auto;background:#171a22;color:#e5e9f2;border-radius:14px;padding:18px;font:12px/1.6 ui-monospace,monospace;max-height:600px}
 @media(max-width:760px){.wrap{padding:0 19px}.nav{gap:10px}.nav button:not(.navcta){display:none}.hero{grid-template-columns:1fr}.heroart{min-height:285px}.halo{width:250px;height:250px}h1{letter-spacing:-2.8px}.g3,.g2,.agegrid{grid-template-columns:1fr 1fr}.view{padding:45px 0 65px}}
 @media(max-width:480px){.g3,.g2,.agegrid,.options{grid-template-columns:1fr}.nav .navcta{font-size:11px;padding:9px 11px}}
 </style>
@@ -32,13 +32,22 @@
 <section id="assessment" class="view">
 <div class="kicker">Assessment centre</div>
 <h1 style="font-size:51px">A clearer look at <span>how you think.</span></h1>
-<p class="lead">Take a practice assessment built from Cognitra's question bank. It reports your answers and raw performance only; it does not estimate IQ.</p>
+<p class="lead">Choose a raw-score practice session, an unofficial experimental IQ-style estimate, or the separate standardized route. The experimental number is a research prototype—not an age-normed or clinically valid IQ score.</p>
 
 <div id="assessmentSetup" class="grid g2" style="margin-top:28px">
   <div class="card">
-    <h3>Start a practice session</h3>
-    <label for="assessmentAge">Age in years</label>
+    <h3>Start an assessment session</h3>
+    <label for="assessmentAge">Completed age in years</label>
     <input id="assessmentAge" class="field" type="number" min="3" max="120" placeholder="Enter your age">
+    <label for="assessmentAgeMonths">Additional completed months</label>
+    <select id="assessmentAgeMonths" class="field"><option value="0">0 months</option><option value="1">1 month</option><option value="2">2 months</option><option value="3">3 months</option><option value="4">4 months</option><option value="5">5 months</option><option value="6">6 months</option><option value="7">7 months</option><option value="8">8 months</option><option value="9">9 months</option><option value="10">10 months</option><option value="11">11 months</option></select>
+    <label for="assessmentMode">Assessment type</label>
+    <select id="assessmentMode" class="field">
+      <option value="practice">Practice assessment · raw score and feedback</option>
+      <option value="experimental_iq">Experimental IQ estimate · 40 questions</option>
+      <option value="standardized">Standardized assessment · norm-referenced IQ score</option>
+    </select>
+    <div class="notice" id="assessmentModeNotice">Practice mode returns raw scores and feedback. Experimental IQ mode provides an unofficial IQ-style estimate from a provisional statistical model. Standardized mode remains locked until a frozen validated form and real age-specific norms are approved.</div>
     <label for="assessmentBand">Age pathway</label>
     <select id="assessmentBand" class="field">
       <option value="">Choose your age group</option>
@@ -60,35 +69,33 @@
       <option>Visual-spatial processing</option>
       <option>Working memory</option>
     </select>
-    <label for="assessmentDifficulty">Difficulty</label>
-    <select id="assessmentDifficulty" class="field">
-      <option value="Balanced easy, medium and hard" selected>Balanced easy, medium and hard</option>
-      <option value="Progressive difficulty">Progressive difficulty</option>
-      <option value="Mostly easy">Mostly easy</option>
-      <option value="Mostly medium">Mostly medium</option>
-      <option value="Mostly hard">Mostly hard</option>
-    </select>
     <label for="assessmentCount">Number of questions</label>
     <select id="assessmentCount" class="field">
       <option value="5">5 questions</option>
       <option value="10" selected>10 questions</option>
       <option value="15">15 questions</option>
       <option value="20">20 questions</option>
+      <option value="40">40 questions</option>
     </select>
     <div class="notice" style="margin-top:16px">This practice mode is currently available for ages 3+. Ages 0–2 need a specialist-designed, caregiver-assisted developmental protocol and are not supported by this question bank.</div>
-    <button class="btn primary" style="margin-top:17px" id="startAssessmentBtn" onclick="startAssessment()">Start practice assessment ↗</button>
+    <button class="btn primary" style="margin-top:17px" id="startAssessmentBtn" onclick="startAssessment()">Start assessment ↗</button>
     <p id="assessmentSetupStatus" style="font-size:12px;color:#737e8d"></p>
   </div>
   <div class="card">
     <div class="kicker">Before you begin</div>
     <h3>What this session measures</h3>
-    <p>You'll answer questions from the selected age band and domain. At the end, Cognitra will show your raw score, accuracy and domain-level performance.</p>
-    <div class="notice">Questions generated by AI and stored in the practice bank are not validated or normed. Results are not an IQ score, percentile, diagnosis or clinical assessment.</div>
+    <p>Practice mode returns raw scores and feedback. Experimental IQ mode requires 40 reviewed items across five domains and produces a provisional statistical estimate. Standardized mode only runs when an approved fixed form and matching age-specific norms have been published.</p>
+    <div class="notice">AI-generated items remain drafts until human review. Content review does not create calibrated item parameters or valid IQ norms. The experimental number is not suitable for high-stakes decisions.</div>
   </div>
 </div>
 
 <div id="assessmentRunner" class="card question hidden" style="margin-top:28px">
-  <div class="row" style="justify-content:space-between"><span class="pill" id="assessmentDomainLabel">Practice</span><span class="pill" id="assessmentCacheLabel">Reusable set</span><span class="pill" id="assessmentCounter">Question 1 of 10</span></div>
+  <div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap">
+    <span class="pill" id="assessmentDomainLabel">Practice</span>
+    <span class="pill" id="assessmentCounter">Question 1 of 10</span>
+    <span class="pill" id="overallTimer">Total: 00:00</span>
+    <span class="pill" id="questionTimer">This question: 00:00</span>
+  </div>
   <div class="progressline"><i id="assessmentProgress" style="width:0%"></i></div>
   <div class="kicker" id="questionDifficulty">QUESTION</div>
   <h2 id="questionPrompt" style="font-size:25px;letter-spacing:-.7px;margin-top:14px"></h2>
@@ -102,17 +109,28 @@
 
 <div id="assessmentResults" class="card hidden" style="margin-top:28px">
   <div class="kicker">Session complete</div>
-  <h2>Your practice results.</h2>
+  <h2 id="resultHeading">Your assessment results.</h2>
+  <div class="card" style="margin:18px 0;background:#f4f6fb;border:1px solid #dfe4ef">
+    <div class="kicker" id="iqScoreLabel">IQ score</div>
+    <h2 id="iqScoreValue" style="font-size:40px;margin:8px 0">Not available</h2>
+    <p id="iqScoreDetails" style="margin:0;color:#667080">Choose experimental IQ mode to receive a clearly labelled prototype estimate. Practice accuracy alone is not an IQ score.</p>
+    <p id="iqScoreMethod" style="font-size:11px;color:#77808d;line-height:1.65;margin-top:12px"></p>
+  </div>
   <div class="grid g3" style="margin:22px 0">
     <div class="card"><div class="kicker">Raw score</div><h2 id="resultRaw">—</h2><p>Correct answers</p></div>
     <div class="card"><div class="kicker">Accuracy</div><h2 id="resultAccuracy">—</h2><p>Percentage correct</p></div>
     <div class="card"><div class="kicker">Questions</div><h2 id="resultTotal">—</h2><p>Answered</p></div>
   </div>
-  <h3>Domain breakdown</h3>
+  <h3>Domain breakdown <span style="font:500 11px DM Sans;color:#7c8491">(this practice set only)</span></h3>
+  <div class="card" style="margin:16px 0">
+    <div class="muted">Total time</div><strong id="resultTimeTaken">—</strong>
+    <div class="muted" style="margin-top:12px">Timing quality</div><p id="resultTimingQuality">Client-recorded practice time; not a cognitive-speed score.</p><div class="muted" style="margin-top:12px">AI learning feedback</div>
+    <p id="resultAIFeedback">Your personalized feedback will appear here.</p>
+  </div>
   <div id="resultDomains"></div>
-  <h3 style="margin-top:25px">Review your answers</h3>
+  <h3 id="resultReviewHeading" style="margin-top:25px">Review your answers</h3>
   <div id="resultReview"></div>
-  <div class="notice" style="margin-top:20px">This is a raw practice result from an unvalidated question bank. It must not be interpreted as an IQ score or compared with population norms.</div>
+  <div class="notice" id="resultValidityNotice" style="margin-top:20px">This is a raw practice result from an unvalidated question bank. It must not be interpreted as an IQ score or compared with population norms.</div>
   <button class="btn primary" style="margin-top:18px" onclick="resetAssessment()">Start another session</button>
 </div>
 </section>
@@ -121,7 +139,7 @@
 
 <section id="about" class="view"><div class="kicker">About Cognitra</div><h1 style="font-size:52px">Built around <span>curiosity.</span></h1><p class="lead">Cognitra is a BigForge Studios project exploring how to make cognitive-skills assessment clearer, more transparent and accessible.</p><div class="card" style="margin-top:28px"><h3>Our promise</h3><p>No paywalls to reveal a result. No fabricated percentiles. No unsupported claims of clinical accuracy. We explain what each score means, how it was produced and what it cannot tell you.</p></div></section>
 
-<section id="creator" class="view"><div class="kicker">BigForge Studios · Creator tools</div><h1 style="font-size:49px">Question <span>studio.</span></h1><p class="lead">Prompt your configured Groq model to draft original question sets. Generated items remain drafts until reviewed and piloted.</p><div class="card" style="max-width:820px;margin-top:25px"><div id="creatorLogin"><h3>Creator access</h3><p>Enter the creator password configured on your server.</p><label for="creatorPassword">Creator password</label><input id="creatorPassword" class="field" type="password" placeholder="Creator password"><button class="btn primary" style="margin-top:15px" onclick="creatorUnlock()">Unlock studio →</button><p id="loginStatus" style="font-size:12px;color:#b34b4b"></p></div><div id="creatorStudio" class="hidden"><div class="row" style="justify-content:space-between"><h3>Generate a draft set</h3><span class="pill">Groq · server-side</span></div><label for="domain">Cognitive domain</label><select id="domain" class="field"><option>Fluid reasoning</option><option>Knowledge</option><option>Quantitative reasoning</option><option>Visual-spatial processing</option><option>Working memory</option></select><label for="ageBand">Intended age band</label><select id="ageBand" class="field"><option>0–2 years · caregiver-assisted developmental</option><option>3–5 years</option><option>6–8 years</option><option>9–12 years</option><option>13–17 years</option><option>18–29 years</option><option>30–49 years</option><option>50–69 years</option><option>70+ years</option></select><label for="difficulty">Difficulty</label><select id="difficulty" class="field"><option>Balanced easy, medium and hard</option><option>Progressive difficulty</option><option>Mostly easy</option><option>Mostly medium</option><option>Mostly hard</option></select><label for="count">Number of draft questions (3–20)</label><input id="count" class="field" type="number" min="3" max="20" value="10"><label for="prompt">Your instructions to Groq</label><textarea id="prompt" class="field" rows="5" placeholder="Describe the item type, format, constraints, difficulty, distractors and explanation you want..."></textarea><div class="row" style="margin-top:16px"><button class="btn primary" id="generateBtn" onclick="generateSet()">Generate draft set ↗</button><button class="btn light" onclick="loadQuestionBank()">View saved bank</button><button class="btn light" onclick="document.getElementById('output').textContent=''">Clear</button></div><p id="genStatus" style="font-size:12px;color:#737e8d"></p><pre id="output"></pre><div class="notice">AI-generated items are unvalidated drafts. Human review, pilot testing, psychometric analysis and versioning are required before scored use.</div></div></div></section>
+<section id="creator" class="view"><div class="kicker">BigForge Studios · Creator tools</div><h1 style="font-size:49px">Question <span>studio.</span></h1><p class="lead">Prompt your configured Groq model to draft original question sets. Generated items remain drafts until a human content-review step approves them for practice use only.</p><div class="card" style="max-width:820px;margin-top:25px"><div id="creatorLogin"><h3>Creator access</h3><p>Enter the creator password configured on your server.</p><label for="creatorPassword">Creator password</label><input id="creatorPassword" class="field" type="password" placeholder="Creator password"><button class="btn primary" style="margin-top:15px" onclick="creatorUnlock()">Unlock studio →</button><p id="loginStatus" style="font-size:12px;color:#b34b4b"></p></div><div id="creatorStudio" class="hidden"><div class="row" style="justify-content:space-between"><h3>Generate a draft set</h3><span class="pill">Groq · server-side</span></div><label for="domain">Cognitive domain</label><select id="domain" class="field"><option>Fluid reasoning</option><option>Knowledge</option><option>Quantitative reasoning</option><option>Visual-spatial processing</option><option>Working memory</option></select><label for="ageBand">Intended age band</label><select id="ageBand" class="field"><option>3–5 years</option><option>6–8 years</option><option>9–12 years</option><option>13–17 years</option><option>18–29 years</option><option>30–49 years</option><option>50–69 years</option><option>70+ years</option></select><label for="difficulty">Difficulty</label><select id="difficulty" class="field"><option>Balanced easy, medium and hard</option><option>Progressive difficulty</option><option>Mostly easy</option><option>Mostly medium</option><option>Mostly hard</option></select><label for="count">Number of draft questions (3–20)</label><input id="count" class="field" type="number" min="3" max="20" value="10"><label for="prompt">Your instructions to Groq</label><textarea id="prompt" class="field" rows="5" placeholder="Describe the item type, format, constraints, difficulty, distractors and explanation you want..."></textarea><div class="row" style="margin-top:16px"><button class="btn primary" id="generateBtn" onclick="generateSet()">Generate draft set ↗</button><button class="btn light" onclick="loadQuestionBank()">View saved bank</button><button class="btn light" onclick="document.getElementById('output').textContent=''">Clear</button></div><p id="genStatus" style="font-size:12px;color:#737e8d"></p><pre id="output"></pre><div id="reviewQueue" class="grid" style="gap:12px;margin-top:14px"></div><div class="notice">AI-generated items are unvalidated drafts. Human review, pilot testing, psychometric analysis and versioning are required before scored use.</div></div></div></section>
 
 <footer class="footer"><div class="foot"><b style="color:#454b57">COGNITRA <span style="font-weight:400;color:#9299a4">by BigForge Studios</span></b><span>Free to use. Honest by design.</span><span>© 2026 BigForge Studios</span></div></footer>
 </div>
@@ -135,20 +153,28 @@ function go(id){
 window.addEventListener('load',()=>{
   const id=location.hash.slice(1);
   if(['home','assessment','science','about','creator'].includes(id))go(id);
+  updateAssessmentModeControls();
 });
 
 let creatorToken='';
 let assessmentSession=null;
 let assessmentIndex=0;
 let assessmentAnswers={};
+let assessmentActiveMs=0;
+let assessmentSegmentStartedAt=null;
+let questionActiveMs={};
+let questionVisits={};
+let questionSegmentStartedAt=null;
+let overallTimerInterval=null;
+let visibilityChanges=0;
+document.getElementById('assessmentMode').addEventListener('change',updateAssessmentModeControls);
 
 async function creatorUnlock(){
   const status=document.getElementById('loginStatus');
   status.textContent='Checking…';
   try{
     const r=await fetch('/api/creator-auth',{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
+      method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({password:document.getElementById('creatorPassword').value})
     });
     const d=await r.json();
@@ -156,6 +182,7 @@ async function creatorUnlock(){
     creatorToken=d.token;
     document.getElementById('creatorLogin').classList.add('hidden');
     document.getElementById('creatorStudio').classList.remove('hidden');
+    loadQuestionBank();
   }catch(e){status.textContent=e.message}
 }
 
@@ -163,9 +190,9 @@ async function generateSet(){
   const btn=document.getElementById('generateBtn');
   const status=document.getElementById('genStatus');
   const out=document.getElementById('output');
-  btn.disabled=true;
-  status.textContent='Generating, checking and saving questions to GitHub JSON bank…';
-  out.textContent='';
+  const queue=document.getElementById('reviewQueue');
+  btn.disabled=true;status.textContent='Generating draft items and checking for duplicate prompts…';
+  out.textContent='';queue.replaceChildren();
   try{
     const body={
       domain:document.getElementById('domain').value,
@@ -175,14 +202,14 @@ async function generateSet(){
       instructions:document.getElementById('prompt').value
     };
     const r=await fetch('/api/generate-questions',{
-      method:'POST',
-      headers:{'Content-Type':'application/json','Authorization':'Bearer '+creatorToken},
+      method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+creatorToken},
       body:JSON.stringify(body)
     });
     const d=await r.json();
     if(!r.ok)throw Error(d.error||'Generation failed');
-    out.textContent=JSON.stringify(d,null,2);
-    status.textContent=`Saved ${d.saved_count} practice questions. Bank now contains ${d.total_count}. These are not validated IQ-test items.`;
+    out.textContent=JSON.stringify({status:d.status,saved_count:d.saved_count,duplicate_count:d.duplicate_count,total_count:d.total_count,warning:d.warning},null,2);
+    status.textContent=`Saved ${d.saved_count} new draft questions. They are NOT live. Review them below before approving for practice.`;
+    await loadQuestionBank();
   }catch(e){status.textContent='Error: '+e.message}
   finally{btn.disabled=false}
 }
@@ -190,14 +217,134 @@ async function generateSet(){
 async function loadQuestionBank(){
   const status=document.getElementById('genStatus');
   const out=document.getElementById('output');
-  status.textContent='Loading saved question bank…';
+  const queue=document.getElementById('reviewQueue');
+  status.textContent='Loading question bank and review states…';
+  queue.replaceChildren();
   try{
     const r=await fetch('/api/question-bank',{headers:{'Authorization':'Bearer '+creatorToken}});
     const d=await r.json();
     if(!r.ok)throw Error(d.error||'Could not load bank');
-    out.textContent=JSON.stringify(d,null,2);
-    status.textContent=`Loaded ${Array.isArray(d.items)?d.items.length:0} saved questions from GitHub JSON.`;
+    const items=Array.isArray(d.items)?d.items:[];
+    const counts=items.reduce((a,q)=>{const k=q.bank_status||'unknown';a[k]=(a[k]||0)+1;return a;},{});
+    out.textContent=`Bank version: ${d.schema_version||'legacy'}\nTotal items: ${items.length}\n${Object.entries(counts).map(([k,v])=>`${k}: ${v}`).join('\n')}\n\nReminder: content approval is not psychometric validation.`;
+    items.slice().reverse().forEach(item=>queue.appendChild(renderReviewItem(item)));
+    status.textContent=`Loaded ${items.length} items. Drafts need manual content review; only approved practice items can be served.`;
   }catch(e){status.textContent='Error: '+e.message}
+}
+
+function renderReviewItem(item){
+  const card=document.createElement('article');card.className='reviewitem';
+  const meta=document.createElement('div');meta.className='meta';
+  meta.textContent=`${item.domain||'Unknown domain'} · ${item.age_band||'No age band'} · ${item.difficulty||'unrated'} · ${item.bank_status||'unknown'} · ${item.id||'No ID'}`;
+  const prompt=document.createElement('div');prompt.className='prompt';prompt.textContent=item.prompt||'(Missing prompt)';
+  const answers=document.createElement('div');answers.className='answers';
+  if(Array.isArray(item.options)){
+    answers.textContent=item.options.map((option,i)=>`${String.fromCharCode(65+i)}. ${option}${i===item.correct_index?'  ← keyed answer':''}`).join('\n');
+  }
+  const rationale=document.createElement('p');rationale.style.cssText='font-size:12px;line-height:1.6;color:#667080';
+  rationale.textContent='Explanation: '+(item.rationale||'No explanation supplied.');
+  const controls=document.createElement('div');controls.className='row';
+  if(item.bank_status!=='approved_practice'&&item.bank_status!=='retired'){
+    const approve=document.createElement('button');approve.className='btn primary';approve.type='button';approve.textContent='Approve for practice';
+    approve.addEventListener('click',()=>reviewQuestion(item.id,'approve_practice'));
+    const retire=document.createElement('button');retire.className='btn light';retire.type='button';retire.textContent='Retire draft';
+    retire.addEventListener('click',()=>reviewQuestion(item.id,'retire'));
+    controls.append(approve,retire);
+  }else if(item.bank_status==='approved_practice'){
+    const retire=document.createElement('button');retire.className='btn light';retire.type='button';retire.textContent='Remove from practice bank';
+    retire.addEventListener('click',()=>reviewQuestion(item.id,'retire'));
+    controls.append(retire);
+  }
+  const note=document.createElement('div');note.className='meta';
+  note.textContent=item.psychometric_status==='unvalidated'?'Psychometric state: UNVALIDATED. Practice content approval does not change this.':`Psychometric state: ${item.psychometric_status||'not recorded'}.`;
+  card.append(meta,prompt,answers,rationale,note,controls);
+  return card;
+}
+
+async function reviewQuestion(itemId,action){
+  if(action==='approve_practice'){
+    const ok=confirm('Content-review checklist:\n\nHave you checked that the prompt is clear, there is exactly one defensible answer, all four options are distinct, the answer key is correct, the explanation is valid, and the item is suitable for this age band?\n\nThis approves it for PRACTICE USE ONLY. It does NOT validate the item or permit IQ scoring.');
+    if(!ok)return;
+  }else if(!confirm('Retire this item from the live practice bank?'))return;
+  const status=document.getElementById('genStatus');status.textContent='Updating review status…';
+  try{
+    const r=await fetch('/api/question-review',{
+      method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+creatorToken},
+      body:JSON.stringify({itemId,action,reviewerAttestation:action==='approve_practice',note:''})
+    });
+    const d=await r.json();if(!r.ok)throw Error(d.error||'Review update failed');
+    await loadQuestionBank();
+  }catch(e){status.textContent='Error: '+e.message}
+}
+
+function elapsedLabel(ms){
+  const seconds=Math.max(0,Math.floor(ms/1000));
+  return String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');
+}
+function nowMonotonic(){return performance.now();}
+function currentTotalActiveMs(){
+  return assessmentActiveMs+(assessmentSegmentStartedAt===null?0:Math.max(0,nowMonotonic()-assessmentSegmentStartedAt));
+}
+function currentQuestionActiveMs(){
+  const q=assessmentSession?.questions?.[assessmentIndex];if(!q)return 0;
+  return (questionActiveMs[q.id]||0)+(questionSegmentStartedAt===null?0:Math.max(0,nowMonotonic()-questionSegmentStartedAt));
+}
+function accumulateQuestionSegment(){
+  const q=assessmentSession?.questions?.[assessmentIndex];
+  if(q&&questionSegmentStartedAt!==null){
+    questionActiveMs[q.id]=(questionActiveMs[q.id]||0)+Math.max(0,nowMonotonic()-questionSegmentStartedAt);
+    questionSegmentStartedAt=null;
+  }
+}
+function recordQuestionTime(){accumulateQuestionSegment();}
+function pauseAssessmentClock(){
+  if(assessmentSegmentStartedAt!==null){assessmentActiveMs+=Math.max(0,nowMonotonic()-assessmentSegmentStartedAt);assessmentSegmentStartedAt=null;}
+  accumulateQuestionSegment();
+}
+function resumeAssessmentClock(){
+  if(!assessmentSession||document.hidden)return;
+  if(assessmentSegmentStartedAt===null)assessmentSegmentStartedAt=nowMonotonic();
+  if(questionSegmentStartedAt===null)questionSegmentStartedAt=nowMonotonic();
+}
+function startAssessmentClock(){
+  if(overallTimerInterval)clearInterval(overallTimerInterval);
+  assessmentSegmentStartedAt=nowMonotonic();
+  overallTimerInterval=setInterval(()=>{
+    const total=document.getElementById('overallTimer');
+    if(total)total.textContent=(document.hidden?'Paused · ':'Total: ')+elapsedLabel(currentTotalActiveMs());
+    const current=document.getElementById('questionTimer');
+    if(current)current.textContent='This question: '+elapsedLabel(currentQuestionActiveMs());
+  },250);
+}
+function stopAssessmentClock(){
+  pauseAssessmentClock();
+  if(overallTimerInterval)clearInterval(overallTimerInterval);
+  overallTimerInterval=null;
+}
+document.addEventListener('visibilitychange',()=>{
+  if(!assessmentSession)return;
+  visibilityChanges++;
+  if(document.hidden)pauseAssessmentClock();else resumeAssessmentClock();
+});
+
+function updateAssessmentModeControls(){
+  const mode=document.getElementById('assessmentMode')?.value||'practice';
+  const domain=document.getElementById('assessmentDomain');
+  const count=document.getElementById('assessmentCount');
+  const notice=document.getElementById('assessmentModeNotice');
+  const fixed=mode==='experimental_iq'||mode==='standardized';
+  if(domain)domain.disabled=fixed;
+  if(count){
+    count.disabled=fixed;
+    if(mode==='experimental_iq')count.value='40';
+    else if(mode==='standardized')count.value='10';
+    else if(count.value==='40')count.value='20';
+  }
+  if(notice){
+    if(mode==='experimental_iq')notice.textContent='40 questions across five domains. The displayed IQ-style estimate uses provisional editorial difficulty assumptions and an imposed statistical prior. It is unofficial, not age-normed, not clinically validated and not suitable for high-stakes use.';
+    else if(mode==='standardized')notice.textContent='Standardized mode only runs when Cognitra has a frozen validated form, real age-specific norms and documented professional approval. It is currently locked.';
+    else notice.textContent='Practice mode returns raw scores, accuracy and educational feedback. It does not calculate IQ.';
+  }
 }
 
 function bandForAge(age){
@@ -214,40 +361,31 @@ function bandForAge(age){
 
 async function startAssessment(){
   const age=Number(document.getElementById('assessmentAge').value);
-  const bandSelect=document.getElementById('assessmentBand');
-  const band=bandSelect.value;
+  const ageMonths=Number(document.getElementById('assessmentAgeMonths').value||0);
+  const mode=document.getElementById('assessmentMode').value;
+  updateAssessmentModeControls();
+  const band=document.getElementById('assessmentBand').value;
   const expected=bandForAge(age);
   const status=document.getElementById('assessmentSetupStatus');
   const btn=document.getElementById('startAssessmentBtn');
-  if(!Number.isFinite(age)||age<3||age>120){status.textContent='Enter an age from 3 to 120. Ages 0–2 are not supported in this text-based practice mode.';return}
+  if(!Number.isInteger(age)||age<3||age>120){status.textContent='Enter a whole-number age from 3 to 120. Ages 0–2 are not supported in this practice mode.';return}
   if(!band||band!==expected){status.textContent='Please choose the age band matching the age you entered.';return}
-  btn.disabled=true;status.textContent='Checking for a reusable question set…';
+  btn.disabled=true;status.textContent=mode==='standardized'?'Checking for a published calibrated form and matching age norms…':mode==='experimental_iq'?'Building a 40-question five-domain experimental IQ form…':'Building a balanced session from human-reviewed practice questions…';
   try{
     const r=await fetch('/api/assessment-start',{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({
-        age,
-        ageBand:band,
-        domain:document.getElementById('assessmentDomain').value,
-        difficulty:document.getElementById('assessmentDifficulty').value,
-        count:Number(document.getElementById('assessmentCount').value)
-      })
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({age,ageMonths,ageBand:band,domain:['standardized','experimental_iq'].includes(mode)?'':document.getElementById('assessmentDomain').value,count:mode==='experimental_iq'?40:Number(document.getElementById('assessmentCount').value),mode})
     });
     const d=await r.json();
     if(!r.ok)throw Error(d.error||'Could not start assessment');
     if(!Array.isArray(d.questions)||!d.questions.length)throw Error('No eligible questions were returned.');
-    assessmentSession=d;
-    document.getElementById('assessmentCacheLabel').textContent =
-      d.cacheStatus === 'hit' ? 'Reused question set' : 'New set generated and saved';
-    status.textContent = d.cacheStatus === 'hit'
-      ? 'A matching saved set was found. Starting your individual session…'
-      : 'No matching set existed. A new set was generated and saved for future users.';
-    assessmentIndex=0;
-    assessmentAnswers={};
+    assessmentSession=d;assessmentIndex=0;assessmentAnswers={};
+    assessmentActiveMs=0;assessmentSegmentStartedAt=null;questionActiveMs={};questionVisits={};questionSegmentStartedAt=null;visibilityChanges=0;
     document.getElementById('assessmentSetup').classList.add('hidden');
     document.getElementById('assessmentResults').classList.add('hidden');
     document.getElementById('assessmentRunner').classList.remove('hidden');
+    document.getElementById('assessmentDomainLabel').textContent=d.blueprint?.requestedDomain||'Balanced practice';
+    startAssessmentClock();
     renderAssessmentQuestion();
   }catch(e){status.textContent=e.message}
   finally{btn.disabled=false}
@@ -256,57 +394,99 @@ async function startAssessment(){
 function renderAssessmentQuestion(){
   const q=assessmentSession.questions[assessmentIndex];
   const total=assessmentSession.questions.length;
+  questionSegmentStartedAt=document.hidden?null:nowMonotonic();
+  questionVisits[q.id]=(questionVisits[q.id]||0)+1;
+  const domainCounts=assessmentSession.blueprint?.domainCounts||{};
   document.getElementById('assessmentDomainLabel').textContent=q.domain||'Cognitive practice';
   document.getElementById('assessmentCounter').textContent=`Question ${assessmentIndex+1} of ${total}`;
   document.getElementById('assessmentProgress').style.width=`${(assessmentIndex/total)*100}%`;
-  document.getElementById('questionDifficulty').textContent=(q.difficulty||'practice')+' · '+(q.construct||q.domain||'');
+  document.getElementById('questionDifficulty').textContent=`Editorial difficulty: ${q.difficulty||'unrated'} · ${q.construct||q.domain||''}`;
   document.getElementById('questionPrompt').textContent=q.prompt;
   const stimulus=document.getElementById('questionStimulus');
-  stimulus.textContent=q.stimulus||'';
-  stimulus.classList.toggle('hidden',!q.stimulus);
-  const options=document.getElementById('questionOptions');
-  options.innerHTML='';
+  stimulus.textContent=q.stimulus||'';stimulus.classList.toggle('hidden',!q.stimulus);
+  const options=document.getElementById('questionOptions');options.replaceChildren();
   q.options.forEach((option,index)=>{
-    const b=document.createElement('button');
-    b.type='button';b.className='option';
+    const b=document.createElement('button');b.type='button';b.className='option';
     b.textContent=String.fromCharCode(65+index)+'. '+option;
     if(assessmentAnswers[q.id]===index)b.classList.add('selected');
     b.addEventListener('click',()=>{
       assessmentAnswers[q.id]=index;
       options.querySelectorAll('.option').forEach(x=>x.classList.remove('selected'));
-      b.classList.add('selected');
-      document.getElementById('nextQuestionBtn').disabled=false;
+      b.classList.add('selected');document.getElementById('nextQuestionBtn').disabled=false;
     });
     options.appendChild(b);
   });
   document.getElementById('nextQuestionBtn').textContent=assessmentIndex===total-1?'Finish assessment ✓':'Next question →';
   document.getElementById('nextQuestionBtn').disabled=!Number.isInteger(assessmentAnswers[q.id]);
+  const totalTimer=document.getElementById('overallTimer');if(totalTimer)totalTimer.textContent=(document.hidden?'Paused · ':'Total: ')+elapsedLabel(currentTotalActiveMs());
+  const questionTimer=document.getElementById('questionTimer');if(questionTimer)questionTimer.textContent='This question: '+elapsedLabel(currentQuestionActiveMs());
 }
 
 async function nextQuestion(){
   const total=assessmentSession.questions.length;
+  recordQuestionTime();
   if(assessmentIndex<total-1){assessmentIndex++;renderAssessmentQuestion();return}
   const btn=document.getElementById('nextQuestionBtn');
   btn.disabled=true;btn.textContent='Scoring…';
+  stopAssessmentClock();
+  const timings={};
+  for(const q of assessmentSession.questions){
+    timings[q.id]={time_ms:Math.round(questionActiveMs[q.id]||0),visits:questionVisits[q.id]||0};
+  }
   try{
     const r=await fetch('/api/assessment-submit',{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({sessionToken:assessmentSession.sessionToken,answers:assessmentAnswers})
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({sessionToken:assessmentSession.sessionToken,answers:assessmentAnswers,timings,totalTimeMs:Math.round(assessmentActiveMs),timingMeta:{visibilityChanges}})
     });
-    const d=await r.json();
-    if(!r.ok)throw Error(d.error||'Could not score session');
+    const d=await r.json();if(!r.ok)throw Error(d.error||'Could not score session');
     showAssessmentResults(d);
-  }catch(e){alert(e.message);btn.disabled=false;btn.textContent='Try again'}
+  }catch(e){alert(e.message);btn.disabled=false;btn.textContent='Try scoring again'}
 }
 
 function showAssessmentResults(result){
+  stopAssessmentClock();
   document.getElementById('assessmentRunner').classList.add('hidden');
   const panel=document.getElementById('assessmentResults');
   panel.classList.remove('hidden');
+  document.getElementById('resultHeading').textContent=result.mode==='standardized'?'Your standardized assessment results.':result.mode==='experimental_iq'?'Your experimental IQ estimate.':'Your practice results.';
+  const iq=result.iq||{};
+  const iqLabel=document.getElementById('iqScoreLabel');
+  const iqValue=document.getElementById('iqScoreValue');
+  const iqDetails=document.getElementById('iqScoreDetails');
+  const iqMethod=document.getElementById('iqScoreMethod');
+  const validityNotice=document.getElementById('resultValidityNotice');
+  if(iq.status==='scored'){
+    iqLabel.textContent='Norm-referenced IQ score';
+    iqValue.textContent=String(iq.score);
+    iqDetails.textContent=`${iq.percentile}th percentile · ${Math.round(iq.confidenceInterval.level*100)}% confidence interval ${iq.confidenceInterval.lower}–${iq.confidenceInterval.upper} · ${iq.norm.population} · ${iq.norm.geography} · ${iq.norm.testLanguage} · n=${iq.norm.sampleSize} · ${iq.form.title} v${iq.form.version}`;
+    iqMethod.textContent='Produced from the published form and matching age-specific norm set. See the technical manual and professional interpretation requirements.';
+    validityNotice.textContent='This score is tied to the named form and norm sample. Interpret it only within the population, language, administration conditions and technical manual shown in this report.';
+  }else if(iq.status==='experimental'){
+    iqLabel.textContent='Unofficial · experimental IQ-style estimate';
+    iqValue.textContent=String(iq.estimate);
+    iqDetails.textContent=`95% model-based range: ${iq.modelRange.lower}–${iq.modelRange.upper}. Raw performance: ${iq.rawScore}/${iq.totalItems} (${iq.rawAccuracy}% correct). Item pool: ${iq.ageBand||'broad age band'}.`;
+    iqMethod.textContent=`Method: ${iq.method?.name||'experimental IRT-EAP model'}. ${iq.method?.itemParameterSource||''} Prior: ${iq.method?.prior||'not available'} The range is conditional on model assumptions, not a validated confidence interval.`;
+    validityNotice.textContent='EXPERIMENTAL PROTOTYPE ONLY. This number is not a genuine, age-normed, clinically validated or government-approved IQ score. Do not use it for diagnosis, school placement, employment, disability assessment or other high-stakes decisions.';
+  }else{
+    iqLabel.textContent='IQ score';
+    iqValue.textContent='Not available';
+    iqDetails.textContent=iq.reason||'This practice session reports raw performance only. Select Experimental IQ mode for the prototype estimate.';
+    iqMethod.textContent='Practice accuracy is not converted into an IQ number.';
+    validityNotice.textContent='This is a raw practice result. It is not an IQ score, percentile, diagnosis, or population comparison.';
+  }
   document.getElementById('resultRaw').textContent=`${result.correct}/${result.total}`;
   document.getElementById('resultAccuracy').textContent=`${result.accuracy}%`;
+  const timeLine=document.getElementById('resultTimeTaken');
+  if(timeLine)timeLine.textContent=(result.timeTakenLabel||'Not recorded')+' active browser time';
+  const timingQuality=document.getElementById('resultTimingQuality');
+  if(timingQuality)timingQuality.textContent=(result.timingQuality==='internally_consistent_client_recording'?'The browser timing values were internally consistent.':'Timing values were incomplete or inconsistent.')+' This is client-recorded practice time, not a standardized speed measure.';
+  const feedbackNode=document.getElementById('resultAIFeedback');
+  if(feedbackNode)feedbackNode.textContent=result.aiFeedback||result.feedback||'Review your domain results and explanations below.';
   document.getElementById('resultTotal').textContent=result.total;
+  const reviewHeading=document.getElementById('resultReviewHeading');
+  const reviewPanel=document.getElementById('resultReview');
+  reviewHeading.classList.toggle('hidden',result.itemReviewAvailable===false);
+  reviewPanel.classList.toggle('hidden',result.itemReviewAvailable===false);
   const domains=document.getElementById('resultDomains');
   domains.innerHTML='';
   Object.entries(result.domains||{}).forEach(([name,data])=>{
@@ -317,9 +497,10 @@ function showAssessmentResults(result){
     const a=document.createElement('span');a.textContent=name;
     const b=document.createElement('b');b.textContent=`${data.correct}/${data.total} · ${Math.round(data.correct/data.total*100)}%`;
     label.append(a,b);
+    const caution=document.createElement('small');caution.style.cssText='display:block;color:#858d99;font-size:10px;margin:4px 0 7px';caution.textContent=data.caution||'Descriptive results for this set only.';
     const bar=document.createElement('div');bar.className='bar';
     const fill=document.createElement('i');fill.style.width=(data.correct/data.total*100)+'%';
-    bar.append(fill);wrap.append(label,bar);domains.append(wrap);
+    bar.append(fill);wrap.append(label,caution,bar);domains.append(wrap);
   });
   const review=document.getElementById('resultReview');review.innerHTML='';
   (result.review||[]).forEach((item,i)=>{
@@ -329,7 +510,8 @@ function showAssessmentResults(result){
     answer.textContent=`Your answer: ${item.selected_text||'Not answered'} · Correct answer: ${item.correct_text}`;
     answer.style.color=item.is_correct?'#27845d':'#b34b4b';
     const explain=document.createElement('p');explain.textContent=item.rationale||'';
-    card.append(h,answer,explain);review.append(card);
+    const t=document.createElement('p');t.style.cssText='font-size:11px;color:#858d99';t.textContent=`Time on item: ${elapsedLabel(item.time_ms||0)} · Editorial difficulty: ${item.difficulty||'unrated'}`;
+    card.append(h,answer,explain,t);review.append(card);
   });
   document.getElementById('assessmentProgress').style.width='100%';
 }
@@ -339,7 +521,9 @@ function quitAssessment(){
   resetAssessment();
 }
 function resetAssessment(){
+  stopAssessmentClock();
   assessmentSession=null;assessmentIndex=0;assessmentAnswers={};
+  assessmentActiveMs=0;assessmentSegmentStartedAt=null;questionActiveMs={};questionVisits={};questionSegmentStartedAt=null;visibilityChanges=0;
   document.getElementById('assessmentRunner').classList.add('hidden');
   document.getElementById('assessmentResults').classList.add('hidden');
   document.getElementById('assessmentSetup').classList.remove('hidden');
