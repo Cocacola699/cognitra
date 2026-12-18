@@ -29,7 +29,85 @@
 <div class="card" style="background:#191c25;color:white;padding:30px"><div class="kicker" style="color:#aabaff">A note on accuracy</div><h2 style="color:white">Trust is built, not claimed.</h2><p style="color:#b6bdc9;line-height:1.75;font-size:13px">A large question bank or AI-generated items alone cannot establish IQ accuracy. Valid IQ reporting requires expert review, reliability and validity studies, representative age-based norms and controlled administration.</p></div>
 </section>
 
-<section id="assessment" class="view"><div class="kicker">Assessment centre</div><h1 style="font-size:51px">Choose your <span>starting point.</span></h1><p class="lead">The correct assessment depends on age and administration context. The scored, age-calibrated test is still under development.</p><div class="grid g2" style="margin-top:28px"><div class="card"><h3>Assessment pathway</h3><label for="age">Age in years</label><input id="age" class="field" type="number" min="0" max="120" placeholder="Enter age"><label for="pathway">Age pathway</label><select id="pathway" class="field"><option value="">Select pathway</option><option>0–2 · Caregiver-assisted developmental</option><option>3–5 · Early childhood</option><option>6–8 · Foundational</option><option>9–12 · Child</option><option>13–17 · Adolescent</option><option>18–29 · Adult</option><option>30–49 · Adult</option><option>50–69 · Later adult</option><option>70+ · Older adult</option></select><div class="notice" style="margin-top:16px">Ages 0–2 require a separate caregiver-assisted developmental pathway, not a conventional self-administered IQ test.</div><button class="btn primary" style="margin-top:17px" onclick="alert('Age-specific validated assessments are still being developed. This prototype does not produce an IQ score.')">Continue ↗</button></div><div class="card"><div class="kicker">What is being developed</div><h3>A fair and consistent experience.</h3><p>Future sessions will include age-appropriate item selection, multiple difficulty levels, standardised administration, domain-level performance and clear explanations.</p><div class="notice">No IQ score or percentile will be shown until the relevant test version has been properly validated and normed.</div></div></div></section>
+<section id="assessment" class="view">
+<div class="kicker">Assessment centre</div>
+<h1 style="font-size:51px">A clearer look at <span>how you think.</span></h1>
+<p class="lead">Take a practice assessment built from Cognitra's question bank. It reports your answers and raw performance only; it does not estimate IQ.</p>
+
+<div id="assessmentSetup" class="grid g2" style="margin-top:28px">
+  <div class="card">
+    <h3>Start a practice session</h3>
+    <label for="assessmentAge">Age in years</label>
+    <input id="assessmentAge" class="field" type="number" min="3" max="120" placeholder="Enter your age">
+    <label for="assessmentBand">Age pathway</label>
+    <select id="assessmentBand" class="field">
+      <option value="">Choose your age group</option>
+      <option value="3–5 years">3–5 years</option>
+      <option value="6–8 years">6–8 years</option>
+      <option value="9–12 years">9–12 years</option>
+      <option value="13–17 years">13–17 years</option>
+      <option value="18–29 years">18–29 years</option>
+      <option value="30–49 years">30–49 years</option>
+      <option value="50–69 years">50–69 years</option>
+      <option value="70+ years">70+ years</option>
+    </select>
+    <label for="assessmentDomain">Cognitive domain</label>
+    <select id="assessmentDomain" class="field">
+      <option value="">All available domains</option>
+      <option>Fluid reasoning</option>
+      <option>Knowledge</option>
+      <option>Quantitative reasoning</option>
+      <option>Visual-spatial processing</option>
+      <option>Working memory</option>
+    </select>
+    <label for="assessmentCount">Number of questions</label>
+    <select id="assessmentCount" class="field">
+      <option value="5">5 questions</option>
+      <option value="10" selected>10 questions</option>
+      <option value="15">15 questions</option>
+      <option value="20">20 questions</option>
+    </select>
+    <div class="notice" style="margin-top:16px">This practice mode is currently available for ages 3+. Ages 0–2 need a specialist-designed, caregiver-assisted developmental protocol and are not supported by this question bank.</div>
+    <button class="btn primary" style="margin-top:17px" id="startAssessmentBtn" onclick="startAssessment()">Start practice assessment ↗</button>
+    <p id="assessmentSetupStatus" style="font-size:12px;color:#737e8d"></p>
+  </div>
+  <div class="card">
+    <div class="kicker">Before you begin</div>
+    <h3>What this session measures</h3>
+    <p>You'll answer questions from the selected age band and domain. At the end, Cognitra will show your raw score, accuracy and domain-level performance.</p>
+    <div class="notice">Questions generated by AI and stored in the practice bank are not validated or normed. Results are not an IQ score, percentile, diagnosis or clinical assessment.</div>
+  </div>
+</div>
+
+<div id="assessmentRunner" class="card question hidden" style="margin-top:28px">
+  <div class="row" style="justify-content:space-between"><span class="pill" id="assessmentDomainLabel">Practice</span><span class="pill" id="assessmentCounter">Question 1 of 10</span></div>
+  <div class="progressline"><i id="assessmentProgress" style="width:0%"></i></div>
+  <div class="kicker" id="questionDifficulty">QUESTION</div>
+  <h2 id="questionPrompt" style="font-size:25px;letter-spacing:-.7px;margin-top:14px"></h2>
+  <div id="questionStimulus" class="pattern hidden"></div>
+  <div class="options" id="questionOptions"></div>
+  <div class="row" style="justify-content:space-between;margin-top:24px">
+    <button class="btn light" onclick="quitAssessment()">Exit session</button>
+    <button class="btn primary" id="nextQuestionBtn" onclick="nextQuestion()" disabled>Next question →</button>
+  </div>
+</div>
+
+<div id="assessmentResults" class="card hidden" style="margin-top:28px">
+  <div class="kicker">Session complete</div>
+  <h2>Your practice results.</h2>
+  <div class="grid g3" style="margin:22px 0">
+    <div class="card"><div class="kicker">Raw score</div><h2 id="resultRaw">—</h2><p>Correct answers</p></div>
+    <div class="card"><div class="kicker">Accuracy</div><h2 id="resultAccuracy">—</h2><p>Percentage correct</p></div>
+    <div class="card"><div class="kicker">Questions</div><h2 id="resultTotal">—</h2><p>Answered</p></div>
+  </div>
+  <h3>Domain breakdown</h3>
+  <div id="resultDomains"></div>
+  <h3 style="margin-top:25px">Review your answers</h3>
+  <div id="resultReview"></div>
+  <div class="notice" style="margin-top:20px">This is a raw practice result from an unvalidated question bank. It must not be interpreted as an IQ score or compared with population norms.</div>
+  <button class="btn primary" style="margin-top:18px" onclick="resetAssessment()">Start another session</button>
+</div>
+</section>
 
 <section id="science" class="view"><div class="kicker">Our approach</div><h1 style="font-size:52px">Accuracy is a <span>process.</span></h1><p class="lead">Cognitra aims to make cognitive assessment more accessible without pretending a quick online quiz is equivalent to a professionally administered psychometric instrument.</p><div class="grid g2" style="margin-top:30px"><article class="card"><div class="kicker">01 / Content</div><h3>Carefully authored items</h3><p>Questions need a defined construct, unambiguous language and review for cultural, linguistic and accessibility bias.</p></article><article class="card"><div class="kicker">02 / Measurement</div><h3>Reliability and validity</h3><p>Items and test forms need pilot testing, item analysis, reliability estimates and evidence that score interpretations are justified.</p></article><article class="card"><div class="kicker">03 / Norming</div><h3>Representative age norms</h3><p>Norms require suitable samples across relevant age bands. Norms cannot be invented by a language model.</p></article><article class="card"><div class="kicker">04 / Governance</div><h3>Human review and versioning</h3><p>AI-generated drafts must be reviewed, tested and versioned. New items must not silently enter a live scored test.</p></article></div><div class="notice" style="margin-top:20px">Cognitra is not affiliated with, endorsed by, or a replacement for the Stanford–Binet or any other proprietary clinical assessment.</div></section>
 
@@ -40,11 +118,218 @@
 <footer class="footer"><div class="foot"><b style="color:#454b57">COGNITRA <span style="font-weight:400;color:#9299a4">by BigForge Studios</span></b><span>Free to use. Honest by design.</span><span>© 2026 BigForge Studios</span></div></footer>
 </div>
 <script>
-function go(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');history.replaceState(null,'','#'+id);window.scrollTo({top:0,behavior:'smooth'})}
-window.addEventListener('load',()=>{const id=location.hash.slice(1);if(['home','assessment','science','about','creator'].includes(id))go(id)});
+function go(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  history.replaceState(null,'','#'+id);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+window.addEventListener('load',()=>{
+  const id=location.hash.slice(1);
+  if(['home','assessment','science','about','creator'].includes(id))go(id);
+});
+
 let creatorToken='';
-async function creatorUnlock(){const status=document.getElementById('loginStatus');status.textContent='Checking…';try{const r=await fetch('/api/creator-auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:document.getElementById('creatorPassword').value})});const d=await r.json();if(!r.ok)throw Error(d.error||'Access denied');creatorToken=d.token;document.getElementById('creatorLogin').classList.add('hidden');document.getElementById('creatorStudio').classList.remove('hidden')}catch(e){status.textContent=e.message}}
-async function generateSet(){const btn=document.getElementById('generateBtn'),status=document.getElementById('genStatus'),out=document.getElementById('output');btn.disabled=true;status.textContent='Generating, checking and saving questions to GitHub JSON bank…';out.textContent='';try{const body={domain:document.getElementById('domain').value,ageBand:document.getElementById('ageBand').value,difficulty:document.getElementById('difficulty').value,count:Number(document.getElementById('count').value),instructions:document.getElementById('prompt').value};const r=await fetch('/api/generate-questions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+creatorToken},body:JSON.stringify(body)});const d=await r.json();if(!r.ok)throw Error(d.error||'Generation failed');out.textContent=JSON.stringify(d,null,2);status.textContent=`Saved ${d.saved_count} practice questions. Bank now contains ${d.total_count}. These are not validated IQ-test items.`}catch(e){status.textContent='Error: '+e.message}finally{btn.disabled=false}}
-async function loadQuestionBank(){const status=document.getElementById('genStatus'),out=document.getElementById('output');status.textContent='Loading saved question bank…';try{const r=await fetch('/api/question-bank',{headers:{'Authorization':'Bearer '+creatorToken}});const d=await r.json();if(!r.ok)throw Error(d.error||'Could not load bank');out.textContent=JSON.stringify(d,null,2);status.textContent=`Loaded ${Array.isArray(d.items)?d.items.length:0} saved questions from GitHub JSON.`}catch(e){status.textContent='Error: '+e.message}}
+let assessmentSession=null;
+let assessmentIndex=0;
+let assessmentAnswers={};
+
+async function creatorUnlock(){
+  const status=document.getElementById('loginStatus');
+  status.textContent='Checking…';
+  try{
+    const r=await fetch('/api/creator-auth',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({password:document.getElementById('creatorPassword').value})
+    });
+    const d=await r.json();
+    if(!r.ok)throw Error(d.error||'Access denied');
+    creatorToken=d.token;
+    document.getElementById('creatorLogin').classList.add('hidden');
+    document.getElementById('creatorStudio').classList.remove('hidden');
+  }catch(e){status.textContent=e.message}
+}
+
+async function generateSet(){
+  const btn=document.getElementById('generateBtn');
+  const status=document.getElementById('genStatus');
+  const out=document.getElementById('output');
+  btn.disabled=true;
+  status.textContent='Generating, checking and saving questions to GitHub JSON bank…';
+  out.textContent='';
+  try{
+    const body={
+      domain:document.getElementById('domain').value,
+      ageBand:document.getElementById('ageBand').value,
+      difficulty:document.getElementById('difficulty').value,
+      count:Number(document.getElementById('count').value),
+      instructions:document.getElementById('prompt').value
+    };
+    const r=await fetch('/api/generate-questions',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Authorization':'Bearer '+creatorToken},
+      body:JSON.stringify(body)
+    });
+    const d=await r.json();
+    if(!r.ok)throw Error(d.error||'Generation failed');
+    out.textContent=JSON.stringify(d,null,2);
+    status.textContent=`Saved ${d.saved_count} practice questions. Bank now contains ${d.total_count}. These are not validated IQ-test items.`;
+  }catch(e){status.textContent='Error: '+e.message}
+  finally{btn.disabled=false}
+}
+
+async function loadQuestionBank(){
+  const status=document.getElementById('genStatus');
+  const out=document.getElementById('output');
+  status.textContent='Loading saved question bank…';
+  try{
+    const r=await fetch('/api/question-bank',{headers:{'Authorization':'Bearer '+creatorToken}});
+    const d=await r.json();
+    if(!r.ok)throw Error(d.error||'Could not load bank');
+    out.textContent=JSON.stringify(d,null,2);
+    status.textContent=`Loaded ${Array.isArray(d.items)?d.items.length:0} saved questions from GitHub JSON.`;
+  }catch(e){status.textContent='Error: '+e.message}
+}
+
+function bandForAge(age){
+  if(age>=3&&age<=5)return '3–5 years';
+  if(age>=6&&age<=8)return '6–8 years';
+  if(age>=9&&age<=12)return '9–12 years';
+  if(age>=13&&age<=17)return '13–17 years';
+  if(age>=18&&age<=29)return '18–29 years';
+  if(age>=30&&age<=49)return '30–49 years';
+  if(age>=50&&age<=69)return '50–69 years';
+  if(age>=70&&age<=120)return '70+ years';
+  return '';
+}
+
+async function startAssessment(){
+  const age=Number(document.getElementById('assessmentAge').value);
+  const bandSelect=document.getElementById('assessmentBand');
+  const band=bandSelect.value;
+  const expected=bandForAge(age);
+  const status=document.getElementById('assessmentSetupStatus');
+  const btn=document.getElementById('startAssessmentBtn');
+  if(!Number.isFinite(age)||age<3||age>120){status.textContent='Enter an age from 3 to 120. Ages 0–2 are not supported in this text-based practice mode.';return}
+  if(!band||band!==expected){status.textContent='Please choose the age band matching the age you entered.';return}
+  btn.disabled=true;status.textContent='Finding suitable practice questions…';
+  try{
+    const r=await fetch('/api/assessment-start',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        ageBand:band,
+        domain:document.getElementById('assessmentDomain').value,
+        count:Number(document.getElementById('assessmentCount').value)
+      })
+    });
+    const d=await r.json();
+    if(!r.ok)throw Error(d.error||'Could not start assessment');
+    if(!Array.isArray(d.questions)||!d.questions.length)throw Error('No eligible questions were returned.');
+    assessmentSession=d;
+    assessmentIndex=0;
+    assessmentAnswers={};
+    document.getElementById('assessmentSetup').classList.add('hidden');
+    document.getElementById('assessmentResults').classList.add('hidden');
+    document.getElementById('assessmentRunner').classList.remove('hidden');
+    renderAssessmentQuestion();
+  }catch(e){status.textContent=e.message}
+  finally{btn.disabled=false}
+}
+
+function renderAssessmentQuestion(){
+  const q=assessmentSession.questions[assessmentIndex];
+  const total=assessmentSession.questions.length;
+  document.getElementById('assessmentDomainLabel').textContent=q.domain||'Cognitive practice';
+  document.getElementById('assessmentCounter').textContent=`Question ${assessmentIndex+1} of ${total}`;
+  document.getElementById('assessmentProgress').style.width=`${(assessmentIndex/total)*100}%`;
+  document.getElementById('questionDifficulty').textContent=(q.difficulty||'practice')+' · '+(q.construct||q.domain||'');
+  document.getElementById('questionPrompt').textContent=q.prompt;
+  const stimulus=document.getElementById('questionStimulus');
+  stimulus.textContent=q.stimulus||'';
+  stimulus.classList.toggle('hidden',!q.stimulus);
+  const options=document.getElementById('questionOptions');
+  options.innerHTML='';
+  q.options.forEach((option,index)=>{
+    const b=document.createElement('button');
+    b.type='button';b.className='option';
+    b.textContent=String.fromCharCode(65+index)+'. '+option;
+    if(assessmentAnswers[q.id]===index)b.classList.add('selected');
+    b.addEventListener('click',()=>{
+      assessmentAnswers[q.id]=index;
+      options.querySelectorAll('.option').forEach(x=>x.classList.remove('selected'));
+      b.classList.add('selected');
+      document.getElementById('nextQuestionBtn').disabled=false;
+    });
+    options.appendChild(b);
+  });
+  document.getElementById('nextQuestionBtn').textContent=assessmentIndex===total-1?'Finish assessment ✓':'Next question →';
+  document.getElementById('nextQuestionBtn').disabled=!Number.isInteger(assessmentAnswers[q.id]);
+}
+
+async function nextQuestion(){
+  const total=assessmentSession.questions.length;
+  if(assessmentIndex<total-1){assessmentIndex++;renderAssessmentQuestion();return}
+  const btn=document.getElementById('nextQuestionBtn');
+  btn.disabled=true;btn.textContent='Scoring…';
+  try{
+    const r=await fetch('/api/assessment-submit',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({sessionToken:assessmentSession.sessionToken,answers:assessmentAnswers})
+    });
+    const d=await r.json();
+    if(!r.ok)throw Error(d.error||'Could not score session');
+    showAssessmentResults(d);
+  }catch(e){alert(e.message);btn.disabled=false;btn.textContent='Try again'}
+}
+
+function showAssessmentResults(result){
+  document.getElementById('assessmentRunner').classList.add('hidden');
+  const panel=document.getElementById('assessmentResults');
+  panel.classList.remove('hidden');
+  document.getElementById('resultRaw').textContent=`${result.correct}/${result.total}`;
+  document.getElementById('resultAccuracy').textContent=`${result.accuracy}%`;
+  document.getElementById('resultTotal').textContent=result.total;
+  const domains=document.getElementById('resultDomains');
+  domains.innerHTML='';
+  Object.entries(result.domains||{}).forEach(([name,data])=>{
+    const wrap=document.createElement('div');
+    wrap.style.margin='13px 0';
+    const label=document.createElement('div');
+    label.className='row';label.style.justifyContent='space-between';
+    const a=document.createElement('span');a.textContent=name;
+    const b=document.createElement('b');b.textContent=`${data.correct}/${data.total} · ${Math.round(data.correct/data.total*100)}%`;
+    label.append(a,b);
+    const bar=document.createElement('div');bar.className='bar';
+    const fill=document.createElement('i');fill.style.width=(data.correct/data.total*100)+'%';
+    bar.append(fill);wrap.append(label,bar);domains.append(wrap);
+  });
+  const review=document.getElementById('resultReview');review.innerHTML='';
+  (result.review||[]).forEach((item,i)=>{
+    const card=document.createElement('div');card.className='card';card.style.margin='10px 0';
+    const h=document.createElement('h3');h.textContent=`${i+1}. ${item.prompt}`;
+    const answer=document.createElement('p');
+    answer.textContent=`Your answer: ${item.selected_text||'Not answered'} · Correct answer: ${item.correct_text}`;
+    answer.style.color=item.is_correct?'#27845d':'#b34b4b';
+    const explain=document.createElement('p');explain.textContent=item.rationale||'';
+    card.append(h,answer,explain);review.append(card);
+  });
+  document.getElementById('assessmentProgress').style.width='100%';
+}
+
+function quitAssessment(){
+  if(!confirm('Exit this session? Your current answers will be lost.'))return;
+  resetAssessment();
+}
+function resetAssessment(){
+  assessmentSession=null;assessmentIndex=0;assessmentAnswers={};
+  document.getElementById('assessmentRunner').classList.add('hidden');
+  document.getElementById('assessmentResults').classList.add('hidden');
+  document.getElementById('assessmentSetup').classList.remove('hidden');
+  document.getElementById('assessmentSetupStatus').textContent='';
+  document.getElementById('assessmentProgress').style.width='0%';
+}
 </script>
 </body></html>
