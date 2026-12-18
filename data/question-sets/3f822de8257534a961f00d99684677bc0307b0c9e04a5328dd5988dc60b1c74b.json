@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "config_hash": "3f822de8257534a961f00d99684677bc0307b0c9e04a5328dd5988dc60b1c74b",
+  "config": {
+    "age": 14,
+    "ageBand": "13–17 years",
+    "domain": "",
+    "difficulty": "Balanced easy, medium and hard",
+    "count": 10
+  },
+  "prompt_version": "cognitra-practice-v2",
+  "model": "openai/gpt-oss-20b",
+  "created_at": "2026-12-18T15:11:28.898Z",
+  "items": [
+    {
+      "id": "282de895-499f-46eb-9636-73dd5718bc88",
+      "domain": "Mixed domains",
+      "age_band": "13–17 years",
+      "difficulty": "easy",
+      "prompt": "What is 12 + 9?",
+      "stimulus": "",
+      "options": [
+        "21",
+        "20",
+        "22",
+        "19"
+      ],
+      "correct_index": 0,
+      "rationale": "12 plus 9 equals 21.",
+      "construct": "Basic arithmetic",
+      "bank_status": "auto_approved_practice",
+      "psychometric_status": "unvalidated",
+      "generated_at": "2026-12-18T15:11:28.898Z"
+    },
+    {
+      "id": "d283006a-aacf-470c-9ece-bd03de1c17a1",
+      "domain": "Mixed domains",
+      "age_band": "13–17 years",
+      "difficulty": "easy",
+      "prompt": "Which of the following is a non‑renewable resource?",
+      "stimulus": "",
+      "options": [
+        "Solar",
+        "Wind",
+        "Coal",
+        "Water"
+      ],
+      "correct_index": 2,
+      "rationale": "Coal is a fossil fuel and is not renewable.",
+      "construct": "Scientific reasoning",
+      "bank_status": "auto_approved_practice",
+      "psychometric_status": "unvalidated",
+      "generated_at": "2026-12-18T15:11:28.898Z"
+    },
+    {
+      "id": "ea15ba74-ea31-41ee-a7a4-2b0efadee6ab",
+      "domain": "Mixed domains",
+      "age_band": "13–17 years",
+      "difficulty": "easy",
+      "prompt": "Choose the word that best completes the sentence: \"She was very ___ after the exam.\"",
+      "stimulus": "",
+      "options": [
+        "relieved",
+        "angry",
+        "tired",
+        "confused"
+      ],
+      "correct_index": 0,
+      "rationale": "Feeling relieved is common after finishing an exam.",
+      "construct": "Vocabulary",
+      "bank_status": "auto_approved_practice",
+      "psychometric_status": "unvalidated",
+      "generated_at": "2026-12-18T15:11:28.898Z"
+    },
+    {
+      "id": "79535fd9-4767-4a28-842c-d96dede630f7",
+      "domain": "Mixed domains",
+      "age_band": "13–17 years",
+      "difficulty": "easy",
+      "prompt": "Who was the first President of the United States?",
+      "stimulus": "",
+      "options": [
+        "George Washington",
+        "Thomas Jefferson",
+        "Abraham Lincoln",
+        "John Adams"
+      ],
+      "correct_index": 0,
+      "rationale": "George Washington served as the first U.S. president.",
+      "construct": "Historical knowledge",
+      "bank_status": "auto_approved_practice",
+      "psychometric_status": "unvalidated",
+      "generated_at": "2026-12-18T15:11:28.898Z"
+    },
+    {
+      "id": "286ce5cb-80ce-4d33-946a-41b01daca1df",
+      "domain": "Mixed domains",
+      "age_band": "13–17 years",
+      "difficulty": "medium",
+      "prompt": "Solve for x: 3x - 5 = 16.",
+      "stimulus": "",
+      "options": [
+        "7",
+        "5",
+        "9",
+        "6"
+      ],
+      "correct_index": 0,
+      "rationale": "Adding 5 gives 3x = 21, so x = 7.",
+      "construct": "Algebraic manipulation",
+      "bank_status": "auto_approved_practice",
+      "psychometric_status": "unvalidated",
+      "generated_at": "2026-12-18T15:11:28.898Z"
+    },
+    {
+      "id": "fd524ef1-bcfc-4be7-8a78-d80b2a9433e8",
+      "domain": "Mixed domains",
+      "age_band": "13–17 years",
+      "difficulty": "medium",
+      "prompt": "Which gas is most abundant in Earth's atmosphere?",
+      "stimulus": "",
+      "options": [
+        "Oxygen",
+        "Nitrogen",
+        "Carbon Dioxide",
+        "Hydrogen"
+      ],
+      "correct_index": 1,
+      "rationale": "Nitrogen makes up about 78% of the atmosphere.",
+      "construct": "Scientific knowledge",
+      "bank_status": "auto_approved_practice",
+      "psychometric_status": "unvalidated",
+      "generated_at": "2026-12-18T15:11:28.898Z"
+    },
+    {
+      "id": "3cb9bc7f-92c8-46df-8feb-0c40f0a2a53d",
+      "domain": "Mixed domains",
+      "age_band": "13–17 years",
+      "difficulty": "medium",
+      "prompt": "Identify the synonym for \"benevolent\".",
+      "stimulus": "",
+      "options": [
+        "Cruel",
+        "Kind",
+        "Hostile",
+        "Sad"
+      ],
+      "correct_index": 1,
+      "rationale": "Benevolent means showing kindness.",
+      "construct": "Vocabulary",
+      "bank_status": "auto_approved_practice",
+      "psychometric_status": "unvalidated",
+      "generated_at": "2026-12-18T15:11:28.898Z"
+    },
+    {
+      "id": "a1b21fea-646d-4874-a6bb-d78885e72b17",
+      "domain": "Mixed domains",
+      "age_band": "13–17 years",
+      "difficulty": "medium",
+      "prompt": "Which of the following is a primary source?",
+      "stimulus": "",
+      "options": [
+        "A history textbook",
+        "A newspaper article from 1945",
+        "A novel set in the 19th century",
+        "A documentary film from 2020"
+      ],
+      "correct_index": 1,
+      "rationale": "A newspaper article written during the event is a primary source.",
+      "construct": "Historical source analysis",
+      "bank_status": "auto_approved_practice",
+      "psychometric_status": "unvalidated",
+      "generated_at": "2026-12-18T15:11:28.898Z"
+    },
+    {
+      "id": "eb6b4d47-324b-4529-99ab-7a778ba99e04",
+      "domain": "Mixed domains",
+      "age_band": "13–17 years",
+      "difficulty": "hard",
+      "prompt": "If f(x) = 2x² - 3x + 1, what is f(3)?",
+      "stimulus": "",
+      "options": [
+        "10",
+        "7",
+        "13",
+        "8"
+      ],
+      "correct_index": 0,
+      "rationale": "Plugging in x = 3 gives 2(9) - 9 + 1 = 10.",
+      "construct": "Quadratic evaluation",
+      "bank_status": "auto_approved_practice",
+      "psychometric_status": "unvalidated",
+      "generated_at": "2026-12-18T15:11:28.898Z"
+    },
+    {
+      "id": "c70c704d-4f8e-48dd-be8b-7d61e92d4271",
+      "domain": "Mixed domains",
+      "age_band": "13–17 years",
+      "difficulty": "hard",
+      "prompt": "Which of the following is NOT a type of rock?",
+      "stimulus": "",
+      "options": [
+        "Igneous",
+        "Sedimentary",
+        "Metamorphic",
+        "Mineral"
+      ],
+      "correct_index": 3,
+      "rationale": "Mineral is a substance, not a rock type.",
+      "construct": "Geology knowledge",
+      "bank_status": "auto_approved_practice",
+      "psychometric_status": "unvalidated",
+      "generated_at": "2026-12-18T15:11:28.898Z"
+    }
+  ]
+}
