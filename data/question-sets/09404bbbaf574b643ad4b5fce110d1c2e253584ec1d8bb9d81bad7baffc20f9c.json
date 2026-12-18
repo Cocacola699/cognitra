@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "config_hash": "09404bbbaf574b643ad4b5fce110d1c2e253584ec1d8bb9d81bad7baffc20f9c",
+  "config": {
+    "age": 45,
+    "ageBand": "30–49 years",
+    "domain": "",
+    "difficulty": "Balanced easy, medium and hard",
+    "count": 10
+  },
+  "prompt_version": "cognitra-practice-v2",
+  "model": "openai/gpt-oss-20b",
+  "created_at": "2026-12-18T15:14:33.396Z",
+  "items": [
+    {
+      "id": "2ccfefcd-ac7d-47c0-a65c-d157c893e794",
+      "domain": "Mixed domains",
+      "age_band": "30–49 years",
+      "difficulty": "easy",
+      "prompt": "What is 7 + 5?",
+      "stimulus": "",
+      "options": [
+        "11",
+        "12",
+        "13",
+        "14"
+      ],
+      "correct_index": 1,
+      "rationale": "7 plus 5 equals 12.",
+      "construct": "Arithmetic reasoning",
+      "bank_status": "auto_approved_practice",
+      "psychometric_status": "unvalidated",
+      "generated_at": "2026-12-18T15:14:33.395Z"
+    },
+    {
+      "id": "c4a4faef-b206-4c9f-934a-5a25f4af2add",
+      "domain": "Mixed domains",
+      "age_band": "30–49 years",
+      "difficulty": "easy",
+      "prompt": "Which planet is known as the Red Planet?",
+      "stimulus": "",
+      "options": [
+        "Earth",
+        "Mars",
+        "Venus",
+        "Jupiter"
+      ],
+      "correct_index": 1,
+      "rationale": "Mars is commonly called the Red Planet due to its iron oxide surface.",
+      "construct": "General knowledge",
+      "bank_status": "auto_approved_practice",
+      "psychometric_status": "unvalidated",
+      "generated_at": "2026-12-18T15:14:33.395Z"
+    },
+    {
+      "id": "7f19cc8e-6859-4fca-8f94-e6991f66ac29",
+      "domain": "Mixed domains",
+      "age_band": "30–49 years",
+      "difficulty": "easy",
+      "prompt": "Choose the word that is a synonym for \"happy\".",
+      "stimulus": "",
+      "options": [
+        "Sad",
+        "Joyful",
+        "Angry",
+        "Tired"
+      ],
+      "correct_index": 1,
+      "rationale": "Joyful means feeling or expressing happiness.",
+      "construct": "Vocabulary",
+      "bank_status": "auto_approved_practice",
+      "psychometric_status": "unvalidated",
+      "generated_at": "2026-12-18T15:14:33.395Z"
+    },
+    {
+      "id": "4a287eda-91dd-4033-af00-2d18351b0bd0",
+      "domain": "Mixed domains",
+      "age_band": "30–49 years",
+      "difficulty": "easy",
+      "prompt": "At what temperature does water boil at sea level?",
+      "stimulus": "",
+      "options": [
+        "90°C",
+        "100°C",
+        "110°C",
+        "120°C"
+      ],
+      "correct_index": 1,
+      "rationale": "Water boils at 100°C (212°F) at standard atmospheric pressure.",
+      "construct": "Science facts",
+      "bank_status": "auto_approved_practice",
+      "psychometric_status": "unvalidated",
+      "generated_at": "2026-12-18T15:14:33.395Z"
+    },
+    {
+      "id": "0743d07b-82f3-46d0-b74c-5ac438553b31",
+      "domain": "Mixed domains",
+      "age_band": "30–49 years",
+      "difficulty": "medium",
+      "prompt": "If a rectangle has a length of 8 cm and a width of 3 cm, what is its area?",
+      "stimulus": "",
+      "options": [
+        "24",
+        "25",
+        "26",
+        "27"
+      ],
+      "correct_index": 0,
+      "rationale": "Area = length × width = 8 cm × 3 cm = 24 cm².",
+      "construct": "Geometry",
+      "bank_status": "auto_approved_practice",
+      "psychometric_status": "unvalidated",
+      "generated_at": "2026-12-18T15:14:33.396Z"
+    },
+    {
+      "id": "15d0db94-3c9e-4e1d-bf2f-caa5dd180dce",
+      "domain": "Mixed domains",
+      "age_band": "30–49 years",
+      "difficulty": "medium",
+      "prompt": "Who was the first President of the United States?",
+      "stimulus": "",
+      "options": [
+        "George Washington",
+        "Thomas Jefferson",
+        "Abraham Lincoln",
+        "John Adams"
+      ],
+      "correct_index": 0,
+      "rationale": "George Washington served as the first U.S. President from 1789 to 1797.",
+      "construct": "History knowledge",
+      "bank_status": "auto_approved_practice",
+      "psychometric_status": "unvalidated",
+      "generated_at": "2026-12-18T15:14:33.396Z"
+    },
+    {
+      "id": "15b41085-66d8-424c-971a-c485ec2f7b2c",
+      "domain": "Mixed domains",
+      "age_band": "30–49 years",
+      "difficulty": "medium",
+      "prompt": "Which organ filters blood in the human body?",
+      "stimulus": "",
+      "options": [
+        "Heart",
+        "Liver",
+        "Kidneys",
+        "Lungs"
+      ],
+      "correct_index": 2,
+      "rationale": "The kidneys filter blood to produce urine and regulate fluid balance.",
+      "construct": "Human biology",
+      "bank_status": "auto_approved_practice",
+      "psychometric_status": "unvalidated",
+      "generated_at": "2026-12-18T15:14:33.396Z"
+    },
+    {
+      "id": "2e5acb5d-708e-47ff-8dc0-4213b7adb21e",
+      "domain": "Mixed domains",
+      "age_band": "30–49 years",
+      "difficulty": "hard",
+      "prompt": "What is the SI unit of electric current?",
+      "stimulus": "",
+      "options": [
+        "Volt",
+        "Ampere",
+        "Ohm",
+        "Watt"
+      ],
+      "correct_index": 1,
+      "rationale": "Electric current is measured in amperes (A).",
+      "construct": "Physics fundamentals",
+      "bank_status": "auto_approved_practice",
+      "psychometric_status": "unvalidated",
+      "generated_at": "2026-12-18T15:14:33.396Z"
+    },
+    {
+      "id": "0daea9d5-f3f1-481f-a94b-4b8dd18a4eca",
+      "domain": "Mixed domains",
+      "age_band": "30–49 years",
+      "difficulty": "hard",
+      "prompt": "Which element has the atomic number 79?",
+      "stimulus": "",
+      "options": [
+        "Gold",
+        "Silver",
+        "Copper",
+        "Platinum"
+      ],
+      "correct_index": 0,
+      "rationale": "Gold has 79 protons, giving it atomic number 79.",
+      "construct": "Chemistry knowledge",
+      "bank_status": "auto_approved_practice",
+      "psychometric_status": "unvalidated",
+      "generated_at": "2026-12-18T15:14:33.396Z"
+    },
+    {
+      "id": "e778714c-ce5b-4ad8-97a9-526ac4ac8f03",
+      "domain": "Mixed domains",
+      "age_band": "30–49 years",
+      "difficulty": "hard",
+      "prompt": "Who wrote \"Pride and Prejudice\"?",
+      "stimulus": "",
+      "options": [
+        "Emily Brontë",
+        "Jane Austen",
+        "Charles Dickens",
+        "William Shakespeare"
+      ],
+      "correct_index": 1,
+      "rationale": "Jane Austen is the author of the novel Pride and Prejudice.",
+      "construct": "Literary knowledge",
+      "bank_status": "auto_approved_practice",
+      "psychometric_status": "unvalidated",
+      "generated_at": "2026-12-18T15:14:33.396Z"
+    }
+  ]
+}
