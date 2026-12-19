@@ -36,7 +36,6 @@ function selectExperimentalIQItems(items) {
   // Never mix pilot-estimated parameters and editorial placeholders in one form.
   const usingPilotParameters = canFill(pilotItems);
   const selectedPool = usingPilotParameters ? pilotItems : provisionalItems;
-  const parameterSource = usingPilotParameters ? "pilot-estimated 2PL parameters" : "provisional editorial difficulty mapping";
   const available = Object.fromEntries(EXPERIMENTAL_DOMAINS.map(domain => {
     const domainItems = selectedPool.filter(q => q.domain === domain);
     return [domain, {
@@ -54,8 +53,8 @@ function selectExperimentalIQItems(items) {
         const inventory = EXPERIMENTAL_DOMAINS.map(name => {
           const counts = available[name];
           return `${name}: ${counts.easy} easy, ${counts.medium} medium, ${counts.hard} hard`;
-        }).join("; ");
-        const error = new Error(`The 40-question experimental form is not available yet. It requires 2 easy, 4 medium and 2 hard questions in each domain. Available in the ${parameterSource} pool: ${inventory}. Add and review more questions, or choose practice mode.`);
+        }).map(row => `• ${row}`).join("\n");
+        const error = new Error(`The 40-question experimental form is not ready for this age group yet. It requires 2 easy, 4 medium and 2 hard questions in each of five domains.\nAvailable item counts (easy / medium / hard):\n${inventory}\nAdd and review more questions, or choose practice mode.`);
         error.statusCode = 409;
         throw error;
       }

@@ -87,7 +87,7 @@ test("standardized mode remains locked and experimental mode exposes no answer k
   const unavailable = response();
   await assessmentStartHandler({ method: "POST", headers: {}, body: { age: 14, ageMonths: 0, ageBand: "13–17 years", domain: "", count: 40, mode: "experimental_iq" } }, unavailable);
   assert.equal(unavailable.statusCode, 409);
-  assert.match(unavailable.body.error, /Fluid reasoning: 0 easy, 0 medium, 0 hard/);
+  assert.match(unavailable.body.error, /• Fluid reasoning: 0 easy, 0 medium, 0 hard/);
   assert.doesNotMatch(unavailable.body.error, /Available pool: \{/);
 });
 
@@ -113,6 +113,8 @@ test("frontend inline JavaScript parses", () => {
   assert.doesNotThrow(() => new vm.Script(script, { filename: "index.html inline script" }));
   assert.match(html, /id="assessmentBandNotice"/);
   assert.doesNotMatch(html, /id="assessmentBand"/);
+  assert.match(html, /id="assessmentAgeNotice"/);
+  assert.doesNotMatch(html, /This practice mode is currently available/);
   assert.match(script, /const band=bandForAge\(age\)/);
 });
 
