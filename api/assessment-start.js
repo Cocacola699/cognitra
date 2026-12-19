@@ -101,32 +101,43 @@ async function practiceSetForConfig({ age, ageBand, domain, count, bankItems }) 
       error.statusCode = 503;
       throw error;
     }
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 25000);
-    let response;
-    try {
-      const domainPrompt = domain || "All five cognitive domains, distributed as evenly as the question count permits";
-      response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-        method: "POST", signal: controller.signal,
-        headers: { Authorization: `Bearer ${process.env.GROQ_API_KEY}`, "Content-Type": "application/json" },
-        body: JSON.stringify({
-          model: process.env.GROQ_MODEL, temperature: 0.5, max_tokens: 7000,
-          response_format: { type: "json_object" },
-          messages: [
-            { role: "system", content: `Create original, age-appropriate cognitive practice questions for Cognitra. They are unvalidated educational practice only, never IQ or diagnostic items. Return exactly the requested number as JSON {"items":[]}. Each item needs domain from this list: ${DOMAINS.join(", ")}; prompt; exactly four distinct options; integer correct_index 0–3; rationale; construct; difficulty easy, medium, or hard; age_band exactly as requested. Spread difficulties across the set as evenly as possible. Use clear language, avoid culturally specific knowledge unless Knowledge is selected, and never copy proprietary items.` },
-            { role: "user", content: `Generate ${count} items for age ${age}, age band ${ageBand}, domain selection: ${domainPrompt}. Difficulty: ${PRACTICE_DIFFICULTY}.` }
-          ]
-        })
-      });
-    } finally { clearTimeout(timer); }
-    if (!response.ok) {
-      const error = new Error("Practice question generation is temporarily unavailable. Please try again later.");
-      error.statusCode = 503;
-      throw error;
+    const domainPrompt = domain || `All five domains (${DOMAINS.join(", ")}), distributed as evenly as possible`;
+    const validationInput = { domain, ageBand, count };
+    let lastValidationError;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 25000);
+      let response;
+      try {
+        response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+          method: "POST", signal: controller.signal,
+          headers: { Authorization: `Bearer ${process.env.GROQ_API_KEY}`, "Content-Type": "application/json" },
+          body: JSON.stringify({
+            model: process.env.GROQ_MODEL, temperature: attempt ? 0.2 : 0.5, max_tokens: 7000,
+            response_format: { type: "json_object" },
+            messages: [
+              { role: "system", content: `Create original, age-appropriate cognitive practice questions for Cognitra. They are unvalidated educational practice only, never IQ or diagnostic items. Return exactly the requested number as JSON {"items":[]}. Each item must contain domain (one exact string from: ${DOMAINS.join(" | ")}), prompt (string), options (array of exactly four distinct strings), correct_index (JSON integer 0, 1, 2, or 3), rationale (non-empty string), construct (string), difficulty (exactly easy, medium, or hard), and age_band (exactly ${JSON.stringify(ageBand)}). Never omit domain or age_band. Do not use a combined label such as Mixed domains. Spread difficulties across the set as evenly as possible. Use clear language, avoid culturally specific knowledge unless Knowledge is selected, and never copy proprietary items. Return JSON only.` },
+              { role: "user", content: `Generate exactly ${count} items for age ${age}, age band ${JSON.stringify(ageBand)}, domain selection: ${domainPrompt}. Difficulty: ${PRACTICE_DIFFICULTY}.${attempt ? ` Your previous response failed validation (${lastValidationError.message}). Correct every issue and return a complete replacement set.` : ""}` }
+            ]
+          })
+        });
+      } finally { clearTimeout(timer); }
+      if (!response.ok) {
+        const error = new Error("Practice question generation is temporarily unavailable. Please try again later.");
+        error.statusCode = 503;
+        throw error;
+      }
+      const data = await response.json();
+      let result;
+      try { result = JSON.parse(data.choices?.[0]?.message?.content || "{}"); }
+      catch { lastValidationError = new Error("the response was not valid JSON"); continue; }
+      try {
+        items = validateGeneratedItems(result.items, validationInput);
+        lastValidationError = null;
+        break;
+      } catch (error) { lastValidationError = error; }
     }
-    const data = await response.json();
-    const result = JSON.parse(data.choices?.[0]?.message?.content || "{}");
-    items = validateGeneratedItems(result.items, { domain, ageBand, count });
+    if (!items) throw new Error(`Practice questions could not be validated after one retry (${lastValidationError?.message || "invalid response"}). Please try again.`);
     source = "ai_generated";
   }
 

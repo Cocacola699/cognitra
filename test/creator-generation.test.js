@@ -87,6 +87,11 @@ test("assessment start serves one shared cached practice set to matching users",
   globalThis.fetch = async (url, options = {}) => {
     if (String(url).startsWith("https://api.groq.com/")) {
       groqCalls++;
+      if (groqCalls === 1) {
+        const malformed = structuredClone(generated);
+        malformed[0].options[1] = malformed[0].options[0];
+        return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify({ items: malformed }) } }] }), { status: 200 });
+      }
       return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify({ items: generated }) } }] }), { status: 200 });
     }
     const path = decodeURIComponent(new URL(url).pathname.split("/contents/")[1] || "");
@@ -103,7 +108,7 @@ test("assessment start serves one shared cached practice set to matching users",
 
   const req = { method: "POST", headers: {}, body: { age: 14, ageMonths: 0, ageBand: "13–17 years", domain: "Fluid reasoning", count: 5, mode: "practice" } };
   const first = response(); await assessmentStartHandler(req, first);
-  assert.equal(first.statusCode, 200); assert.equal(first.body.questionSetCache.status, "miss"); assert.equal(groqCalls, 1);
+  assert.equal(first.statusCode, 200); assert.equal(first.body.questionSetCache.status, "miss"); assert.equal(groqCalls, 2);
   assert.equal(first.body.questions.length, 5);
   assert.ok(first.body.questions.every(question => !("correct_index" in question) && !("rationale" in question)));
   const cacheFile = [...files.entries()].find(([path]) => path.startsWith("data/question-sets/"));
@@ -112,7 +117,7 @@ test("assessment start serves one shared cached practice set to matching users",
   assert.equal(cacheFile[1].text.includes('"correct_index"'), false);
 
   const second = response(); await assessmentStartHandler(req, second);
-  assert.equal(second.statusCode, 200); assert.equal(second.body.questionSetCache.status, "hit"); assert.equal(groqCalls, 1);
+  assert.equal(second.statusCode, 200); assert.equal(second.body.questionSetCache.status, "hit"); assert.equal(groqCalls, 2);
   assert.deepEqual(second.body.questions.map(question => question.id).sort(), first.body.questions.map(question => question.id).sort());
 });
 
