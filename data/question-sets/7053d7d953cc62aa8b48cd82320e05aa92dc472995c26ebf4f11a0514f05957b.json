@@ -1,0 +1,212 @@
+{
+  "schema_version": 2,
+  "config_hash": "7053d7d953cc62aa8b48cd82320e05aa92dc472995c26ebf4f11a0514f05957b",
+  "config": {
+    "age": 13,
+    "ageBand": "13–17 years",
+    "domain": "",
+    "difficulty": "Balanced easy, medium and hard",
+    "count": 10,
+    "prompt_version": "cognitra-practice-v3",
+    "model": "openai/gpt-oss-20b"
+  },
+  "prompt_version": "cognitra-practice-v3",
+  "model": "openai/gpt-oss-20b",
+  "created_at": "2026-12-19T05:03:52.366Z",
+  "expires_at": "2026-12-26T05:03:52.366Z",
+  "answer_key_ciphertext": "xUffuePAjc3bnKtLC_SxAJxTmybcPSXZK70FcXwdAPduW7QEDvn_euVcf4OT3E0ri_We1pTTk5BDpclQT_EE6my9Rsf8a2WCyysIpgzz9h_TZy3I8oSgCkrTBDvFDDgbrwWOpwyrMuwYfDBIBWBvDwOVaSRWBDAadXB-vORy-1JajAVWVwQpQ2OSBmA-_mXEaV4V-0dyzf5E8h_mphCTHk-ral3QeQ-nrxE2T7ZMl37U5mFOgcBRv-lcemVWaADHzV42ogq15oD9rKakhHXcv0aq1Iy7_v2VSEsPVMxdIlpA1XuEJOypOfrQHzQ_SrDWz4L_AQd5LnqHlipbqjK_znVADeOAnSSa_QnhvEWYFcG2Qudn1miaFlajhj0CuaFTZJ8joCCT7PvwS1fT-7PGrkS74P17ljwJxpjyAm6A_KC6R8i4jxEXFSnbpDSorx9vKcSmPkkXawRICvvlbP4ED5QNXyi_-UjneRcJo5nTcyU5TOpRkDlSL5St0XbTHCjFlz3OOgPuhGdFeSlrwWZdjUs3p6sRLglEB3EJf5Bock3luz1H_E5x24ooQ4zjVQC9vLl9ZM4jbP6wWkBk5zJAAgmgqTbX802XLwRK02_vYH3Zxaz39PEK3CHP7TNncqluMfBIbPd3sflhsY56Vy7WQJOwuPVodEiQxqy5eyRG-SkvsSlDNkMmG-G0sLmsee2BP882fGlMrdu16Rkljn3xasqe53gix9jLfVd6PvuzslMFya5HLF3uFjjeo1TVTmwnvrXfSIrt41Dn54KiTkfDyFhGUUIJsV604hNFtGPGm7_fApdaTpmNcEfY9fYEcxxJUejVbVKD4mZMrQFubMNEw2jOQRwrHgHASFc7QuxlIEfAeHNBisXCbbEvyWShbbafdPXSZcuqlfc2sQy2YZJm_kP_idxXbRzhdh4YW0Xv2LOYvbw6L2ETCTCPAN0bcJ1qYWXw1-1DvH_pm48LzNkLUnwWYX_cdlZA_h_9WxQAba8RnU_LAb4m3JgWb45O09PSqLZz6AssgyF5Yz13LVTd_BTak3OcnBliS-HVLlQXcF3dx6fR4Q7ciNWFBtYO3EkxnXfpXNlf1VWeynYydMumSt2bLgB_Q5sNRtJka5npx7GqLXTMrbPjiPCzr8gascl8NCowU4TH2nS6l85iNDBzB6fygoK-rgQpftQ9lyqfTDv8MeWkApXtHc2CgTmKavo_q8z0OhUhBF-C3OyKK6wjBE2FvX-jKChOGg8BDENoOF1vy90IwH60z9HsDh7yt82UOpSfsc1TgAfkCQW-v8JLNbxE5KqEEN54n6YjAW6arjcnkSUMHdgXBre_FpKwc7d8TEElAqLtIcMLqj3AjQUZExc5S0i5AiuA9zGp7du-0-T_xA-3uqYfIEopp0uW076aPZjAVfgnoxCTAAaIG2uSzusyFY2YBlmV5NXJNezsgYYiYw8KtvVy60EG-5L6",
+  "items": [
+    {
+      "id": "3f6eb3ab-8ea5-4d38-bf4f-2ab4fe9a7624",
+      "domain": "Fluid reasoning",
+      "age_band": "13–17 years",
+      "difficulty": "easy",
+      "prompt": "What is the next number in the sequence: 2, 4, 8, 16, ___?",
+      "stimulus": "",
+      "options": [
+        "32",
+        "24",
+        "20",
+        "18"
+      ],
+      "construct": "Sequence logic",
+      "review_flags": [],
+      "bank_status": "draft",
+      "psychometric_status": "unvalidated",
+      "generated_at": "2026-12-19T05:03:55.389Z"
+    },
+    {
+      "id": "48d4a1dd-18a5-4eb4-9a8e-f8b66de91129",
+      "domain": "Fluid reasoning",
+      "age_band": "13–17 years",
+      "difficulty": "hard",
+      "prompt": "If all Zips are Quacks and some Quacks are Wobbles, can we conclude that all Zips are Wobbles?",
+      "stimulus": "",
+      "options": [
+        "Yes",
+        "No",
+        "Maybe",
+        "Cannot determine"
+      ],
+      "construct": "Logical inference",
+      "review_flags": [],
+      "bank_status": "draft",
+      "psychometric_status": "unvalidated",
+      "generated_at": "2026-12-19T05:03:55.389Z"
+    },
+    {
+      "id": "0ecccb36-be6a-4fcc-a357-922206a11cb3",
+      "domain": "Knowledge",
+      "age_band": "13–17 years",
+      "difficulty": "medium",
+      "prompt": "Which of the following is a renewable energy source?",
+      "stimulus": "",
+      "options": [
+        "Coal",
+        "Natural gas",
+        "Solar",
+        "Nuclear"
+      ],
+      "construct": "Energy knowledge",
+      "review_flags": [],
+      "bank_status": "draft",
+      "psychometric_status": "unvalidated",
+      "generated_at": "2026-12-19T05:03:55.389Z"
+    },
+    {
+      "id": "582fa15f-3ce5-41b1-9a73-f20aded6e4e3",
+      "domain": "Knowledge",
+      "age_band": "13–17 years",
+      "difficulty": "hard",
+      "prompt": "Which element has the chemical symbol 'Fe'?",
+      "stimulus": "",
+      "options": [
+        "Fluorine",
+        "Iron",
+        "Francium",
+        "Flerovium"
+      ],
+      "construct": "Chemistry knowledge",
+      "review_flags": [],
+      "bank_status": "draft",
+      "psychometric_status": "unvalidated",
+      "generated_at": "2026-12-19T05:03:55.389Z"
+    },
+    {
+      "id": "52bf5951-6411-49e2-83cc-b0cd20db5597",
+      "domain": "Quantitative reasoning",
+      "age_band": "13–17 years",
+      "difficulty": "easy",
+      "prompt": "What is 15% of 200?",
+      "stimulus": "",
+      "options": [
+        "20",
+        "25",
+        "30",
+        "35"
+      ],
+      "construct": "Percent calculation",
+      "review_flags": [],
+      "bank_status": "draft",
+      "psychometric_status": "unvalidated",
+      "generated_at": "2026-12-19T05:03:55.389Z"
+    },
+    {
+      "id": "78f69186-a025-4ae7-9b65-a97d80f7f457",
+      "domain": "Quantitative reasoning",
+      "age_band": "13–17 years",
+      "difficulty": "medium",
+      "prompt": "Solve for x: 3x + 5 = 20.",
+      "stimulus": "",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "construct": "Linear equation",
+      "review_flags": [],
+      "bank_status": "draft",
+      "psychometric_status": "unvalidated",
+      "generated_at": "2026-12-19T05:03:55.389Z"
+    },
+    {
+      "id": "c29880e2-ddc1-4b1a-bebc-f89aa8eddb23",
+      "domain": "Visual-spatial processing",
+      "age_band": "13–17 years",
+      "difficulty": "easy",
+      "prompt": "Which shape has 4 equal sides and 4 right angles?",
+      "stimulus": "",
+      "options": [
+        "Triangle",
+        "Circle",
+        "Square",
+        "Rectangle"
+      ],
+      "construct": "Shape recognition",
+      "review_flags": [],
+      "bank_status": "draft",
+      "psychometric_status": "unvalidated",
+      "generated_at": "2026-12-19T05:03:55.389Z"
+    },
+    {
+      "id": "694b90d0-fc31-4360-a05b-7a4006e8b468",
+      "domain": "Visual-spatial processing",
+      "age_band": "13–17 years",
+      "difficulty": "hard",
+      "prompt": "If you rotate a cube 90 degrees around its vertical axis, which face becomes the new front?",
+      "stimulus": "",
+      "options": [
+        "Top",
+        "Bottom",
+        "Left",
+        "Right"
+      ],
+      "construct": "3D rotation",
+      "review_flags": [],
+      "bank_status": "draft",
+      "psychometric_status": "unvalidated",
+      "generated_at": "2026-12-19T05:03:55.389Z"
+    },
+    {
+      "id": "f1ab74d6-d7ed-49a5-978d-d336ca4742bf",
+      "domain": "Working memory",
+      "age_band": "13–17 years",
+      "difficulty": "medium",
+      "prompt": "Remember the sequence: A, B, C, D, E. Which letter comes next?",
+      "stimulus": "",
+      "options": [
+        "F",
+        "G",
+        "H",
+        "I"
+      ],
+      "construct": "Sequence recall",
+      "review_flags": [],
+      "bank_status": "draft",
+      "psychometric_status": "unvalidated",
+      "generated_at": "2026-12-19T05:03:55.390Z"
+    },
+    {
+      "id": "558f4d32-34f6-4724-8cc2-e4bf6b0ca353",
+      "domain": "Working memory",
+      "age_band": "13–17 years",
+      "difficulty": "hard",
+      "prompt": "You have 5 items in your mind: 12, 7, 9, 3, 15. If you add them together, what is the sum?",
+      "stimulus": "",
+      "options": [
+        "46",
+        "47",
+        "48",
+        "49"
+      ],
+      "construct": "Arithmetic recall",
+      "review_flags": [],
+      "bank_status": "draft",
+      "psychometric_status": "unvalidated",
+      "generated_at": "2026-12-19T05:03:55.390Z"
+    }
+  ],
+  "source": "ai_generated",
+  "updated_at": "2026-12-19T05:03:55.471Z"
+}
