@@ -38,7 +38,7 @@ export default async function handler(req, res) {
     if (!found) return res.status(404).json({ error: "Question was not found in the bank." });
     const reviewedItem = document.items.find(item => item.id === itemId);
     return res.status(200).json({ status: reviewedItem?.bank_status, psychometric_status: reviewedItem?.psychometric_status || "unvalidated" });
-  } catch {
-    return res.status(502).json({ error: "Could not update question review status in GitHub storage." });
+  } catch (error) {
+    return res.status(error.statusCode || 502).json({ error: error.statusCode === 503 ? error.message : "Could not update question review status in GitHub storage." });
   }
 }

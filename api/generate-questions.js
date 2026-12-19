@@ -1,4 +1,4 @@
-import { creatorTokenFromRequest, verifyCreatorToken } from "../lib/security.js";
+import { creatorTokenFromRequest, sealPrivatePayload, unsealPrivatePayload, verifyCreatorToken } from "../lib/security.js";
 import { mutateGitHubJson, questionBankPath, readGitHubJson } from "../lib/github-bank.js";
 import { generationConfig, GENERATION_PROMPT_VERSION, promptKey, validateGeneratedItems, validateGenerationInput } from "../lib/creator-generation.js";
 
@@ -14,9 +14,19 @@ function validCache(document, configHash, config, count) {
       document.model !== config.model || document.items.length !== count) {
     throw new Error("The saved question set is corrupt or does not match this request. It was not reused.");
   }
-  const input = { ...config, domain: config.domain, ageBand: config.ageBand, count };
-  validateGeneratedItems(document.items, input);
-  return document.items;
+  if (document.items.some(item => Object.hasOwn(item, "correct_index") || Object.hasOwn(item, "rationale"))) {
+    throw new Error("The saved question set contains unprotected answers and cannot be reused.");
+  }
+  const answers = unsealPrivatePayload(document.answer_key_ciphertext);
+  if (!Array.isArray(answers) || answers.length !== count) throw new Error("The saved question set answer key is invalid.");
+  const answerById = new Map(answers.map(answer => [answer.id, answer]));
+  const items = document.items.map(item => {
+    const answer = answerById.get(item.id);
+    if (!answer) throw new Error("The saved question set answer key is incomplete.");
+    return { ...item, correct_index: answer.correct_index, rationale: answer.rationale };
+  });
+  validateGeneratedItems(items, { domain: config.domain, ageBand: config.ageBand, count });
+  return items;
 }
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store, max-age=0");
@@ -58,7 +68,8 @@ export default async function handler(req, res) {
       const data = await response.json();
       const result = JSON.parse(data.choices?.[0]?.message?.content || "{}");
       items = validateGeneratedItems(result.items, input);
-      const cacheDocument = { schema_version: 2, config_hash: configHash, config, prompt_version: GENERATION_PROMPT_VERSION, model: process.env.GROQ_MODEL, created_at: new Date().toISOString(), items };
+      const answerKey = sealPrivatePayload(items.map(({ id, correct_index, rationale }) => ({ id, correct_index, rationale })));
+      const cacheDocument = { schema_version: 2, config_hash: configHash, config, prompt_version: GENERATION_PROMPT_VERSION, model: process.env.GROQ_MODEL, created_at: new Date().toISOString(), answer_key_ciphertext: answerKey, items: items.map(({ correct_index, rationale, ...item }) => item) };
       await mutateGitHubJson(cachePath(configHash), () => cacheDocument, "Cache Cognitra creator question set");
     }
 
@@ -79,6 +90,6 @@ export default async function handler(req, res) {
 
     return res.status(200).json({ status: "draft_for_review", cache: cacheHit ? "hit" : "miss", saved_count: persistenceDetails.savedCount, duplicate_count: persistenceDetails.duplicateCount, total_count: bankResult.document.items.length, items, warning });
   } catch (error) {
-    return res.status(502).json({ error: error.name === "AbortError" ? "Question generation timed out. Please retry." : error.message === "The GitHub JSON storage is not configured." ? error.message : "Could not validate or save the generated question set. No success was reported." });
+    return res.status(error.statusCode || 502).json({ error: error.name === "AbortError" ? "Question generation timed out. Please retry." : error.statusCode === 503 ? error.message : "Could not validate or save the generated question set. No success was reported." });
   }
 }

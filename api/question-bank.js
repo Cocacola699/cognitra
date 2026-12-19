@@ -9,7 +9,7 @@ export default async function handler(req, res) {
   try {
     const { document } = await readGitHubJson(questionBankPath());
     return res.status(200).json(document);
-  } catch {
-    return res.status(502).json({ error: "Could not load the question bank from GitHub storage." });
+  } catch (error) {
+    return res.status(error.statusCode || 502).json({ error: error.statusCode === 503 ? error.message : "Could not load the question bank from GitHub storage." });
   }
 }

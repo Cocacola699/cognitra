@@ -4,6 +4,10 @@ import crypto from "node:crypto";
 import generateHandler from "../api/generate-questions.js";
 import reviewHandler from "../api/question-review.js";
 import { mutateGitHubJson } from "../lib/github-bank.js";
+import { buildPracticeCacheDocument, PRACTICE_CACHE_TTL_MS, practiceCacheConfig, validatePracticeCache } from "../lib/practice-cache.js";
+import { sealSession } from "../lib/security.js";
+import { unsealPrivatePayload } from "../lib/security.js";
+import assessmentStartHandler from "../api/assessment-start.js";
 import { generationConfig, validateGeneratedItems, validateGenerationInput } from "../lib/creator-generation.js";
 
 const secret = "test-secret-that-is-long-enough-for-test-only";
@@ -41,7 +45,7 @@ test("generated set enforces exact count, distinct options and unique prompts", 
 test("GitHub JSON mutation retries a SHA conflict and preserves existing items", async t => {
   const originalFetch = globalThis.fetch;
   const oldEnv = { ...process.env };
-  process.env.GITHUB_TOKEN = "test-token"; process.env.GITHUB_OWNER = "owner"; process.env.GITHUB_REPO = "repo"; process.env.GITHUB_BRANCH = "main";
+  process.env.CREATOR_SESSION_SECRET = secret; process.env.GITHUB_TOKEN = "test-token"; process.env.GITHUB_OWNER = "owner"; process.env.GITHUB_REPO = "repo"; process.env.GITHUB_BRANCH = "main";
   const existing = { schema_version: 1, items: [{ id: "preserve-me", prompt: "Existing prompt" }] };
   let writes = 0;
   globalThis.fetch = async (url, options = {}) => {
@@ -52,6 +56,75 @@ test("GitHub JSON mutation retries a SHA conflict and preserves existing items",
   t.after(() => { globalThis.fetch = originalFetch; for (const key of Object.keys(process.env)) if (!(key in oldEnv)) delete process.env[key]; Object.assign(process.env, oldEnv); });
   const result = await mutateGitHubJson("data/question-bank.json", bank => { bank.items.push({ id: "new-item" }); return bank; }, "test write");
   assert.equal(writes, 2); assert.deepEqual(result.document.items.map(item => item.id), ["preserve-me", "new-item"]);
+});
+
+test("public practice cache is shared by configuration for exactly one week and keeps keys encrypted", t => {
+  const oldSecret = process.env.CREATOR_SESSION_SECRET;
+  process.env.CREATOR_SESSION_SECRET = secret;
+  t.after(() => { if (oldSecret === undefined) delete process.env.CREATOR_SESSION_SECRET; else process.env.CREATOR_SESSION_SECRET = oldSecret; });
+  const now = Date.now();
+  const key = practiceCacheConfig({ age: 14, ageBand: "13–17 years", domain: "Fluid reasoning", count: 3, model: "test-model" });
+  assert.equal(key.hash, practiceCacheConfig({ age: 14, ageBand: "13–17 years", domain: "Fluid reasoning", count: 3, model: "test-model" }).hash);
+  assert.notEqual(key.hash, practiceCacheConfig({ age: 14, ageBand: "13–17 years", domain: "Knowledge", count: 3, model: "test-model" }).hash);
+  const items = sampleItems().map((item, i) => ({ ...item, id: `q-${i}`, domain: "Fluid reasoning", age_band: "13–17 years" }));
+  const expiresAt = now + PRACTICE_CACHE_TTL_MS;
+  const ciphertext = sealSession({ v: 3, exp: expiresAt, questions: items.map(({ id, correct_index, rationale }) => ({ id, correct_index, rationale })) });
+  const doc = buildPracticeCacheDocument({ config: key.config, hash: key.hash, items, now, encryptedAnswers: ciphertext });
+  assert.equal(JSON.stringify(doc).includes('"correct_index"'), false);
+  assert.equal(JSON.stringify(doc).includes("Because option"), false);
+  const hit = validatePracticeCache(doc, key, now + 1);
+  assert.equal(hit.items.length, 3); assert.equal(hit.items[0].correct_index, items[0].correct_index); assert.equal(hit.expiresAt, doc.expires_at);
+  assert.equal(validatePracticeCache(doc, key, expiresAt).expired, true);
+});
+
+test("assessment start serves one shared cached practice set to matching users", async t => {
+  const originalFetch = globalThis.fetch;
+  const oldEnv = { ...process.env };
+  const files = new Map();
+  let groqCalls = 0;
+  Object.assign(process.env, { CREATOR_SESSION_SECRET: secret, GROQ_API_KEY: "test-key", GROQ_MODEL: "test-model", GITHUB_TOKEN: "test-token", GITHUB_OWNER: "owner", GITHUB_REPO: "repo", GITHUB_BRANCH: "main", GITHUB_BANK_PATH: "data/question-bank.json" });
+  const generated = [0, 1, 2, 3, 4].map(i => ({ ...sampleItems()[i % 3], domain: "Fluid reasoning", age_band: "13–17 years", prompt: `Generated fluid reasoning question ${i + 1}?` }));
+  globalThis.fetch = async (url, options = {}) => {
+    if (String(url).startsWith("https://api.groq.com/")) {
+      groqCalls++;
+      return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify({ items: generated }) } }] }), { status: 200 });
+    }
+    const path = decodeURIComponent(new URL(url).pathname.split("/contents/")[1] || "");
+    if (options.method === "PUT") {
+      const payload = JSON.parse(options.body);
+      files.set(path, { sha: crypto.randomUUID(), text: Buffer.from(payload.content, "base64").toString("utf8") });
+      return new Response(JSON.stringify({ commit: { sha: "commit" } }), { status: 200 });
+    }
+    const file = files.get(path);
+    if (!file) return new Response(JSON.stringify({ message: "Not Found" }), { status: 404 });
+    return new Response(JSON.stringify({ sha: file.sha, content: Buffer.from(file.text).toString("base64") }), { status: 200 });
+  };
+  t.after(() => { globalThis.fetch = originalFetch; for (const key of Object.keys(process.env)) if (!(key in oldEnv)) delete process.env[key]; Object.assign(process.env, oldEnv); });
+
+  const req = { method: "POST", headers: {}, body: { age: 14, ageMonths: 0, ageBand: "13–17 years", domain: "Fluid reasoning", count: 5, mode: "practice" } };
+  const first = response(); await assessmentStartHandler(req, first);
+  assert.equal(first.statusCode, 200); assert.equal(first.body.questionSetCache.status, "miss"); assert.equal(groqCalls, 1);
+  assert.equal(first.body.questions.length, 5);
+  assert.ok(first.body.questions.every(question => !("correct_index" in question) && !("rationale" in question)));
+  const cacheFile = [...files.entries()].find(([path]) => path.startsWith("data/question-sets/"));
+  assert.ok(cacheFile);
+  assert.ok(cacheFile[1].text.includes("answer_key_ciphertext"));
+  assert.equal(cacheFile[1].text.includes('"correct_index"'), false);
+
+  const second = response(); await assessmentStartHandler(req, second);
+  assert.equal(second.statusCode, 200); assert.equal(second.body.questionSetCache.status, "hit"); assert.equal(groqCalls, 1);
+  assert.deepEqual(second.body.questions.map(question => question.id).sort(), first.body.questions.map(question => question.id).sort());
+});
+
+test("missing assessment storage secrets return a clear service-unavailable response", async t => {
+  const previous = process.env.CREATOR_SESSION_SECRET;
+  process.env.CREATOR_SESSION_SECRET = "";
+  t.after(() => { if (previous === undefined) delete process.env.CREATOR_SESSION_SECRET; else process.env.CREATOR_SESSION_SECRET = previous; });
+  const res = response();
+  await assessmentStartHandler({ method: "POST", headers: {}, body: {} }, res);
+  assert.equal(res.statusCode, 503);
+  assert.match(res.body.error, /temporarily unavailable/i);
+  assert.equal(res.body.error.includes("GITHUB_TOKEN"), false);
 });
 
 test("generation persists drafts, reuses a validated cache, and review requires attestation", async t => {
@@ -93,8 +166,13 @@ test("generation persists drafts, reuses a validated cache, and review requires 
   assert.equal(unauthorized.statusCode, 401);
   const first = response(); await generateHandler(req(), first);
   assert.equal(first.statusCode, 200); assert.equal(first.body.cache, "miss"); assert.equal(first.body.saved_count, 3); assert.equal(groqCalls, 1);
-  const bank = JSON.parse(files.get("data/question-bank.json").text);
-  assert.equal(bank.items.length, 3); assert.ok(bank.items.every(item => item.bank_status === "draft" && item.psychometric_status === "unvalidated"));
+  const creatorCachePath = [...files.keys()].find(path => path.startsWith("data/question-sets/"));
+  assert.ok(creatorCachePath); assert.equal(files.get(creatorCachePath).text.includes('"correct_index"'), false);
+  const storedBank = JSON.parse(files.get("data/question-bank.json").text);
+  assert.equal(storedBank.items.length, 3); assert.ok(storedBank.items.every(item => item.bank_status === "draft" && item.psychometric_status === "unvalidated"));
+  assert.equal(files.get("data/question-bank.json").text.includes('"correct_index"'), false);
+  const bankAnswers = unsealPrivatePayload(storedBank.answer_key_ciphertext);
+  const bank = { ...storedBank, items: storedBank.items.map(item => ({ ...item, ...bankAnswers.find(answer => answer.id === item.id) })) };
 
   const second = response(); await generateHandler(req(), second);
   assert.equal(second.statusCode, 200); assert.equal(second.body.cache, "hit"); assert.equal(second.body.saved_count, 0); assert.equal(second.body.duplicate_count, 3); assert.equal(groqCalls, 1);
@@ -102,6 +180,7 @@ test("generation persists drafts, reuses a validated cache, and review requires 
   assert.deepEqual(second.body.items.map(item => item.id), first.body.items.map(item => item.id));
 
   const cachePath = [...files.keys()].find(path => path.startsWith("data/question-sets/"));
+  assert.equal(files.get(cachePath).text.includes('"correct_index"'), false);
   const savedCache = files.get(cachePath);
   const corrupt = JSON.parse(savedCache.text); corrupt.config_hash = "wrong";
   files.set(cachePath, { sha: savedCache.sha, text: JSON.stringify(corrupt) });
