@@ -115,6 +115,8 @@ test("frontend inline JavaScript parses", () => {
   assert.doesNotMatch(html, /id="assessmentBand"/);
   assert.match(html, /id="assessmentAgeNotice"/);
   assert.doesNotMatch(html, /This practice mode is currently available/);
+  assert.match(html, /assessment-guidance\{position:sticky/);
+  assert.match(html, /@media\(max-width:760px\)\{#assessmentSetup>\.assessment-guidance\{position:static\}\}/);
   assert.match(script, /const band=bandForAge\(age\)/);
 });
 

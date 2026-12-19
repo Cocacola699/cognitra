@@ -14,6 +14,7 @@
 @media(max-width:760px){.wrap{padding:0 19px}.nav{gap:10px}.nav button:not(.navcta){display:none}.hero{grid-template-columns:1fr}.heroart{min-height:285px}.halo{width:250px;height:250px}h1{letter-spacing:-2.8px}.g3,.g2,.agegrid{grid-template-columns:1fr 1fr}.view{padding:45px 0 65px}}
 @media(max-width:480px){.g3,.g2,.agegrid,.options{grid-template-columns:1fr}.nav .navcta{font-size:11px;padding:9px 11px}}
 </style>
+<style>#assessmentSetup>.assessment-guidance{position:sticky;top:20px;align-self:start}@media(max-width:760px){#assessmentSetup>.assessment-guidance{position:static}}</style>
 </head>
 <body><div class="wrap">
 <header class="top">
@@ -70,7 +71,7 @@
     <button class="btn primary" style="margin-top:17px" id="startAssessmentBtn" onclick="startAssessment()">Start assessment ↗</button>
     <p id="assessmentSetupStatus" style="font-size:12px;color:#737e8d;white-space:pre-line;line-height:1.7"></p>
   </div>
-  <div class="card">
+  <div class="card assessment-guidance">
     <div class="kicker">Before you begin</div>
     <h3>What this session measures</h3>
     <p>Practice mode returns raw scores and feedback. Experimental IQ mode requires 40 reviewed items across five domains and produces a provisional statistical estimate. Standardized mode only runs when an approved fixed form and matching age-specific norms have been published.</p>
