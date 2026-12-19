@@ -37,19 +37,25 @@ function selectExperimentalIQItems(items) {
   const usingPilotParameters = canFill(pilotItems);
   const selectedPool = usingPilotParameters ? pilotItems : provisionalItems;
   const parameterSource = usingPilotParameters ? "pilot-estimated 2PL parameters" : "provisional editorial difficulty mapping";
-  const available = {};
-  const selected = [];
-  for (const domain of EXPERIMENTAL_DOMAINS) {
+  const available = Object.fromEntries(EXPERIMENTAL_DOMAINS.map(domain => {
     const domainItems = selectedPool.filter(q => q.domain === domain);
-    available[domain] = {
+    return [domain, {
       easy: domainItems.filter(q => normalizeDifficulty(q.difficulty) === "easy").length,
       medium: domainItems.filter(q => normalizeDifficulty(q.difficulty) === "medium").length,
       hard: domainItems.filter(q => normalizeDifficulty(q.difficulty) === "hard").length
-    };
+    }];
+  }));
+  const selected = [];
+  for (const domain of EXPERIMENTAL_DOMAINS) {
+    const domainItems = selectedPool.filter(q => q.domain === domain);
     for (const [difficulty, needed] of Object.entries(quotas)) {
       const bucket = secureShuffle(domainItems.filter(q => normalizeDifficulty(q.difficulty) === difficulty));
       if (bucket.length < needed) {
-        const error = new Error(`The experimental IQ form needs ${needed} ${difficulty} items in ${domain}, but only ${bucket.length} are available in the selected ${parameterSource} pool. Available pool: ${JSON.stringify(available)}. Add more reviewed questions or calibrate a complete 40-item form in one study.`);
+        const inventory = EXPERIMENTAL_DOMAINS.map(name => {
+          const counts = available[name];
+          return `${name}: ${counts.easy} easy, ${counts.medium} medium, ${counts.hard} hard`;
+        }).join("; ");
+        const error = new Error(`The 40-question experimental form is not available yet. It requires 2 easy, 4 medium and 2 hard questions in each domain. Available in the ${parameterSource} pool: ${inventory}. Add and review more questions, or choose practice mode.`);
         error.statusCode = 409;
         throw error;
       }

@@ -82,6 +82,13 @@ test("standardized mode remains locked and experimental mode exposes no answer k
   assert.equal(experimental.statusCode, 200); assert.equal(experimental.body.questions.length, 40);
   assert.ok(experimental.body.questions.every(q => !Object.hasOwn(q, "correct_index") && !Object.hasOwn(q, "rationale")));
   assert.match(experimental.body.notice, /not a genuine or validated IQ score/i);
+
+  stubBank(t, []);
+  const unavailable = response();
+  await assessmentStartHandler({ method: "POST", headers: {}, body: { age: 14, ageMonths: 0, ageBand: "13–17 years", domain: "", count: 40, mode: "experimental_iq" } }, unavailable);
+  assert.equal(unavailable.statusCode, 409);
+  assert.match(unavailable.body.error, /Fluid reasoning: 0 easy, 0 medium, 0 hard/);
+  assert.doesNotMatch(unavailable.body.error, /Available pool: \{/);
 });
 
 test("assessment submit scores only sealed answers and rejects tampered answer maps", async t => {
@@ -104,6 +111,9 @@ test("frontend inline JavaScript parses", () => {
   const script = html.match(/<script>([\s\S]*?)<\/script>/i)?.[1];
   assert.ok(script, "expected an inline application script");
   assert.doesNotThrow(() => new vm.Script(script, { filename: "index.html inline script" }));
+  assert.match(html, /id="assessmentBandNotice"/);
+  assert.doesNotMatch(html, /id="assessmentBand"/);
+  assert.match(script, /const band=bandForAge\(age\)/);
 });
 
 test("AI feedback removes Markdown markers and preserves readable list structure", () => {

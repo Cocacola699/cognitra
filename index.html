@@ -48,18 +48,7 @@
       <option value="standardized">Standardized assessment · norm-referenced IQ score</option>
     </select>
     <div class="notice" id="assessmentModeNotice">Practice mode returns raw scores and feedback. Experimental IQ mode provides an unofficial IQ-style estimate from a provisional statistical model. Standardized mode remains locked until a frozen validated form and real age-specific norms are approved.</div>
-    <label for="assessmentBand">Age pathway</label>
-    <select id="assessmentBand" class="field">
-      <option value="">Choose your age group</option>
-      <option value="3–5 years">3–5 years</option>
-      <option value="6–8 years">6–8 years</option>
-      <option value="9–12 years">9–12 years</option>
-      <option value="13–17 years">13–17 years</option>
-      <option value="18–29 years">18–29 years</option>
-      <option value="30–49 years">30–49 years</option>
-      <option value="50–69 years">50–69 years</option>
-      <option value="70+ years">70+ years</option>
-    </select>
+    <div class="notice" id="assessmentBandNotice" style="margin-top:14px">Age group will be selected automatically from the age you enter, so questions match the right range.</div>
     <label for="assessmentDomain">Cognitive domain</label>
     <select id="assessmentDomain" class="field">
       <option value="">All available domains</option>
@@ -169,6 +158,9 @@ let questionSegmentStartedAt=null;
 let overallTimerInterval=null;
 let visibilityChanges=0;
 document.getElementById('assessmentMode').addEventListener('change',updateAssessmentModeControls);
+document.getElementById('assessmentAge').addEventListener('input',updateAssessmentAgeNotice);
+document.getElementById('assessmentAgeMonths').addEventListener('change',updateAssessmentAgeNotice);
+updateAssessmentAgeNotice();
 
 async function creatorUnlock(){
   const status=document.getElementById('loginStatus');
@@ -360,17 +352,22 @@ function bandForAge(age){
   return '';
 }
 
+function updateAssessmentAgeNotice(){
+  const age=Number(document.getElementById('assessmentAge').value);
+  const band=bandForAge(age);
+  const notice=document.getElementById('assessmentBandNotice');
+  if(notice)notice.textContent=band?`Age group: ${band}. Selected automatically from your age.`:'Enter your age and we’ll select the matching age group automatically.';
+}
+
 async function startAssessment(){
   const age=Number(document.getElementById('assessmentAge').value);
   const ageMonths=Number(document.getElementById('assessmentAgeMonths').value||0);
   const mode=document.getElementById('assessmentMode').value;
   updateAssessmentModeControls();
-  const band=document.getElementById('assessmentBand').value;
-  const expected=bandForAge(age);
+  const band=bandForAge(age);
   const status=document.getElementById('assessmentSetupStatus');
   const btn=document.getElementById('startAssessmentBtn');
   if(!Number.isInteger(age)||age<3||age>120){status.textContent='Enter a whole-number age from 3 to 120. Ages 0–2 are not supported in this practice mode.';return}
-  if(!band||band!==expected){status.textContent='Please choose the age band matching the age you entered.';return}
   btn.disabled=true;status.textContent=mode==='standardized'?'Checking for a published calibrated form and matching age norms…':mode==='experimental_iq'?'Building a 40-question five-domain experimental IQ form…':'Checking the shared weekly question set…';
   try{
     const r=await fetch('/api/assessment-start',{
