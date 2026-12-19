@@ -1,119 +1,15 @@
-
 import crypto from "node:crypto";
+import { AGE_BANDS, DOMAINS, bandForAge, normalizeDifficulty, isEligiblePracticeItem, selectBalancedItems, shuffleOptionsKeepingKey } from "../lib/assessment-engine.js";
+import { readGitHubJson, questionBankPath } from "../lib/github-bank.js";
+import { sealSession } from "../lib/security.js";
+import assessmentForms from "../data/assessment-forms.json" with { type: "json" };
+import iqNorms from "../data/iq-norms.json" with { type: "json" };
+import { fingerprintStandardizedItem, validateNormSetForForm } from "../lib/iq-scoring.js";
+import { registerAssessmentSession } from "../lib/session-registry.js";
+import { EXPERIMENTAL_DOMAINS, EXPERIMENTAL_ITEM_COUNT } from "../lib/experimental-iq.js";
 
-const ALLOWED_BANDS = [
-  "3–5 years", "6–8 years", "9–12 years", "13–17 years",
-  "18–29 years", "30–49 years", "50–69 years", "70+ years"
-];
 
-const ALLOWED_DOMAINS = [
-  "Fluid reasoning", "Knowledge", "Quantitative reasoning",
-  "Visual-spatial processing", "Working memory"
-];
-
-const ALLOWED_DIFFICULTIES = [
-  "Balanced easy, medium and hard",
-  "Progressive difficulty",
-  "Mostly easy",
-  "Mostly medium",
-  "Mostly hard"
-];
-
-// Change this whenever you materially change the generation prompt.
-const PROMPT_VERSION = "cognitra-practice-v2";
-
-function githubConfig() {
-  const { GITHUB_TOKEN, GITHUB_OWNER, GITHUB_REPO } = process.env;
-  if (!GITHUB_TOKEN || !GITHUB_OWNER || !GITHUB_REPO) {
-    throw new Error("GitHub JSON storage is not configured.");
-  }
-
-  return {
-    token: GITHUB_TOKEN,
-    owner: GITHUB_OWNER,
-    repo: GITHUB_REPO,
-    branch: process.env.GITHUB_BRANCH || "main",
-    basePath: process.env.GITHUB_QUESTION_SETS_PATH || "data/question-sets"
-  };
-}
-
-function githubUrl(path, branch) {
-  const c = githubConfig();
-  const encodedPath = path.split("/").map(encodeURIComponent).join("/");
-  return `https://api.github.com/repos/${c.owner}/${c.repo}/contents/${encodedPath}?ref=${encodeURIComponent(branch)}`;
-}
-
-async function readSet(path) {
-  const c = githubConfig();
-  const r = await fetch(githubUrl(path, c.branch), {
-    headers: {
-      Accept: "application/vnd.github+json",
-      Authorization: `Bearer ${c.token}`,
-      "X-GitHub-Api-Version": "2022-11-28"
-    }
-  });
-
-  if (r.status === 404) return null;
-
-  const d = await r.json();
-  if (!r.ok) throw new Error(d.message || "Could not read saved question set.");
-
-  const json = Buffer.from(d.content.replace(/\n/g, ""), "base64").toString("utf8");
-  return JSON.parse(json);
-}
-
-async function saveSet(path, set) {
-  const c = githubConfig();
-  const url = `https://api.github.com/repos/${c.owner}/${c.repo}/contents/${path.split("/").map(encodeURIComponent).join("/")}`;
-
-  const body = {
-    message: `Save Cognitra reusable question set ${set.config_hash}`,
-    content: Buffer.from(JSON.stringify(set, null, 2), "utf8").toString("base64"),
-    branch: c.branch
-  };
-
-  const r = await fetch(url, {
-    method: "PUT",
-    headers: {
-      Accept: "application/vnd.github+json",
-      Authorization: `Bearer ${c.token}`,
-      "X-GitHub-Api-Version": "2022-11-28",
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify(body)
-  });
-
-  const d = await r.json().catch(() => ({}));
-
-  if (!r.ok) {
-    // Another request may have created this exact set at the same time.
-    if (r.status === 422) {
-      const existing = await readSet(path);
-      if (existing && Array.isArray(existing.items)) return existing;
-    }
-    throw new Error(d.message || "Could not save generated question set.");
-  }
-
-  return set;
-}
-
-function sessionSecret() {
-  const secret = process.env.CREATOR_SESSION_SECRET;
-  if (!secret) throw new Error("Session encryption is not configured.");
-  return crypto.createHash("sha256").update(secret).digest();
-}
-
-function seal(payload) {
-  const iv = crypto.randomBytes(12);
-  const cipher = crypto.createCipheriv("aes-256-gcm", sessionSecret(), iv);
-  const encrypted = Buffer.concat([
-    cipher.update(JSON.stringify(payload), "utf8"),
-    cipher.final()
-  ]);
-  return Buffer.concat([iv, cipher.getAuthTag(), encrypted]).toString("base64url");
-}
-
-function shuffle(items) {
+function secureShuffle(items) {
   const result = [...items];
   for (let i = result.length - 1; i > 0; i--) {
     const j = crypto.randomInt(i + 1);
@@ -122,238 +18,186 @@ function shuffle(items) {
   return result;
 }
 
-function validateGeneratedItems(items, count, domain, ageBand) {
-  if (!Array.isArray(items) || items.length !== count) {
-    throw new Error("Groq returned the wrong number of questions. Please try again.");
-  }
+function selectExperimentalIQItems(items) {
+  const quotas = { easy: 2, medium: 4, hard: 2 };
+  const eligible = items.filter(q => isEligiblePracticeItem(q, q.age_band, ""));
+  const pilotItems = eligible.filter(q => q.irt_calibration?.status === "pilot_estimated");
+  const provisionalItems = eligible.filter(q => !q.irt_calibration);
 
-  const seen = new Set();
+  const canFill = pool => EXPERIMENTAL_DOMAINS.every(domain => {
+    const domainItems = pool.filter(q => q.domain === domain);
+    return Object.entries(quotas).every(([difficulty, needed]) =>
+      domainItems.filter(q => normalizeDifficulty(q.difficulty) === difficulty).length >= needed
+    );
+  });
 
-  return items.map((item, i) => {
-    if (!item || typeof item.prompt !== "string" || item.prompt.trim().length < 8) {
-      throw new Error(`Generated question ${i + 1} has an invalid prompt.`);
-    }
-
-    if (
-      !Array.isArray(item.options) ||
-      item.options.length !== 4 ||
-      item.options.some(x => typeof x !== "string" || !x.trim())
-    ) {
-      throw new Error(`Generated question ${i + 1} must have four answer options.`);
-    }
-
-    if (
-      !Number.isInteger(item.correct_index) ||
-      item.correct_index < 0 ||
-      item.correct_index > 3
-    ) {
-      throw new Error(`Generated question ${i + 1} has an invalid answer key.`);
-    }
-
-    const fingerprint = item.prompt.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-    if (seen.has(fingerprint)) {
-      throw new Error("Groq generated duplicate questions. Please try again.");
-    }
-    seen.add(fingerprint);
-
-    return {
-      id: crypto.randomUUID(),
-      domain,
-      age_band: ageBand,
-      difficulty: String(item.difficulty || "unrated").toLowerCase(),
-      prompt: item.prompt.trim(),
-      stimulus: typeof item.stimulus === "string" ? item.stimulus : "",
-      options: item.options.map(x => x.trim()),
-      correct_index: item.correct_index,
-      rationale: typeof item.rationale === "string" ? item.rationale.trim() : "",
-      construct: String(item.construct || domain),
-      bank_status: "auto_approved_practice",
-      psychometric_status: "unvalidated",
-      generated_at: new Date().toISOString()
+  // Never mix pilot-estimated parameters and editorial placeholders in one form.
+  const usingPilotParameters = canFill(pilotItems);
+  const selectedPool = usingPilotParameters ? pilotItems : provisionalItems;
+  const parameterSource = usingPilotParameters ? "pilot-estimated 2PL parameters" : "provisional editorial difficulty mapping";
+  const available = {};
+  const selected = [];
+  for (const domain of EXPERIMENTAL_DOMAINS) {
+    const domainItems = selectedPool.filter(q => q.domain === domain);
+    available[domain] = {
+      easy: domainItems.filter(q => normalizeDifficulty(q.difficulty) === "easy").length,
+      medium: domainItems.filter(q => normalizeDifficulty(q.difficulty) === "medium").length,
+      hard: domainItems.filter(q => normalizeDifficulty(q.difficulty) === "hard").length
     };
-  });
-}
-
-async function generateQuestionSet(config) {
-  if (!process.env.GROQ_API_KEY || !process.env.GROQ_MODEL) {
-    throw new Error("Groq is not configured. Check GROQ_API_KEY and GROQ_MODEL.");
-  }
-
-  const system = `
-You are Cognitra's practice-question drafting assistant.
-
-Return ONLY valid JSON in this format:
-{
-  "items": [
-    {
-      "difficulty": "medium",
-      "prompt": "Question text",
-      "stimulus": "",
-      "options": ["A", "B", "C", "D"],
-      "correct_index": 0,
-      "rationale": "Explain why the correct answer is correct.",
-      "construct": "The skill being practised"
+    for (const [difficulty, needed] of Object.entries(quotas)) {
+      const bucket = secureShuffle(domainItems.filter(q => normalizeDifficulty(q.difficulty) === difficulty));
+      if (bucket.length < needed) {
+        const error = new Error(`The experimental IQ form needs ${needed} ${difficulty} items in ${domain}, but only ${bucket.length} are available in the selected ${parameterSource} pool. Available pool: ${JSON.stringify(available)}. Add more reviewed questions or calibrate a complete 40-item form in one study.`);
+        error.statusCode = 409;
+        throw error;
+      }
+      selected.push(...bucket.slice(0, needed));
     }
-  ]
+  }
+  if (selected.length !== EXPERIMENTAL_ITEM_COUNT || new Set(selected.map(q => q.id)).size !== EXPERIMENTAL_ITEM_COUNT) {
+    const error = new Error("The experimental IQ form could not assemble 40 unique questions across all five domains.");
+    error.statusCode = 409;
+    throw error;
+  }
+  return secureShuffle(selected).map(q => shuffleOptionsKeepingKey(q));
 }
 
-Rules:
-- Create original, age-appropriate cognitive practice questions.
-- Exactly four options and one defensible best answer per question.
-- Avoid ambiguous wording and repeated templates.
-- Make distractors plausible but clearly incorrect.
-- Do not copy or closely imitate proprietary tests.
-- Do not claim the questions are validated, normed or clinically approved.
-- Do not generate IQ scores, percentiles or diagnostic interpretations.
-- Return exactly the requested number of questions.
-`;
-
-  const user = `
-Create exactly ${config.count} questions.
-
-Exact age: ${config.age}
-Age band: ${config.ageBand}
-Domain: ${config.domain || "Mixed available domains"}
-Difficulty: ${config.difficulty}
-
-Return JSON only.
-`;
-
-  const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-      model: process.env.GROQ_MODEL,
-      temperature: 0.6,
-      max_tokens: 7000,
-      response_format: { type: "json_object" },
-      messages: [
-        { role: "system", content: system },
-        { role: "user", content: user }
-      ]
-    })
-  });
-
-  const data = await response.json();
-
-  if (!response.ok) {
-    throw new Error(data.error?.message || "Groq question generation failed.");
-  }
-
-  const content = data.choices?.[0]?.message?.content || "{}";
-  const parsed = JSON.parse(content);
-
-  return validateGeneratedItems(
-    parsed.items,
-    config.count,
-    config.domain || "Mixed domains",
-    config.ageBand
+function eligibleStandardizedItem(q, ageBand, formId) {
+  return Boolean(
+    q && q.bank_status === "approved_practice" && q.psychometric_status === "calibrated" &&
+    q.calibration?.status === "validated" && Array.isArray(q.calibration?.form_ids) && q.calibration.form_ids.includes(formId) &&
+    q.content_review?.human_reviewed === true && q.age_band === ageBand &&
+    typeof q.id === "string" && q.id.length > 0 && typeof q.prompt === "string" && q.prompt.trim().length >= 8 &&
+    Array.isArray(q.options) && q.options.length === 4 && q.options.every(x => typeof x === "string" && x.trim().length > 0) &&
+    new Set(q.options.map(x => x.trim().toLowerCase())).size === 4 && Number.isInteger(q.correct_index) &&
+    q.correct_index >= 0 && q.correct_index < 4 && DOMAINS.includes(q.domain)
   );
 }
 
 export default async function handler(req, res) {
-  if (req.method !== "POST") {
-    return res.status(405).json({ error: "Method not allowed." });
-  }
-
+  res.setHeader("Cache-Control", "no-store, max-age=0");
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
   try {
-    const body = req.body || {};
-    const age = Number(body.age);
-    const ageBand = body.ageBand;
-    const domain = body.domain || "";
-    const difficulty = body.difficulty;
-    const count = Number(body.count);
+    const { age, ageMonths, ageBand, domain = "", count = 10, mode = "practice" } = req.body || {};
+    const years = Number(age);
+    const completedMonths = Number.isInteger(Number(ageMonths)) ? Number(ageMonths) : 0;
+    const exactAgeMonths = years * 12 + completedMonths;
+    const requestedCount = Number(count);
+    if (!Number.isInteger(years) || years < 3 || years > 120 || completedMonths < 0 || completedMonths > 11 ||
+        !AGE_BANDS.includes(ageBand) || bandForAge(years) !== ageBand) {
+      return res.status(400).json({ error: "Enter a valid age and select its matching age band." });
+    }
+    if (domain && !DOMAINS.includes(domain)) return res.status(400).json({ error: "Unsupported cognitive domain." });
+    if (!["practice", "standardized", "experimental_iq"].includes(mode)) return res.status(400).json({ error: "Unsupported assessment mode." });
 
-    if (!Number.isInteger(age) || age < 3 || age > 120) {
-      return res.status(400).json({ error: "Enter a valid age from 3 to 120." });
+    const { document } = await readGitHubJson(questionBankPath());
+    let chosen = [];
+    let form = null;
+    let normSetId = null;
+
+    if (mode === "experimental_iq") {
+      if (domain) return res.status(400).json({ error: "Experimental IQ mode must include all five cognitive domains; a single-domain filter is not allowed." });
+      if (requestedCount && requestedCount !== EXPERIMENTAL_ITEM_COUNT) return res.status(400).json({ error: `Experimental IQ mode uses a fixed ${EXPERIMENTAL_ITEM_COUNT}-question form for consistent coverage.` });
+      const eligible = document.items.filter(q => q.age_band === ageBand && isEligiblePracticeItem(q, ageBand, ""));
+      try {
+        chosen = selectExperimentalIQItems(eligible);
+      } catch (selectionError) {
+        return res.status(selectionError.statusCode || 409).json({ error: selectionError.message });
+      }
+    } else if (mode === "standardized") {
+      form = (assessmentForms.forms || []).find(item => item.status === "published" && exactAgeMonths >= item.age_months_min && exactAgeMonths <= item.age_months_max) || null;
+      if (!form) return res.status(409).json({ error: "The Cognitra IQ mechanism is installed, but there is no professionally validated, published form for this age yet. Standardized scoring is locked until a fixed form and its age norms are approved." });
+      normSetId = form.norm_set_id;
+      const questionIds = form.item_ids;
+      if (!Array.isArray(questionIds) || questionIds.length < 10 || questionIds.length > 100 || new Set(questionIds).size !== questionIds.length) {
+        return res.status(409).json({ error: "The published form has an invalid or duplicate item list." });
+      }
+      const bankById = new Map(document.items.map(item => [item.id, item]));
+      chosen = questionIds.map(id => bankById.get(id));
+      const questionVersions = chosen.map(q => Number(q?.item_version) || 1);
+      const questionFingerprints = chosen.map(q => q ? fingerprintStandardizedItem(q) : "");
+      const readiness = validateNormSetForForm({ form, normSetId, ageMonths: exactAgeMonths, questionIds, questionVersions, questionFingerprints }, iqNorms);
+      if (!readiness.ok) return res.status(409).json({ error: `The standardized form is not ready: ${readiness.reason}` });
+      if (chosen.some(q => !eligibleStandardizedItem(q, ageBand, form.id))) {
+        return res.status(409).json({ error: "One or more frozen form items are missing, changed, or not individually calibrated for this standardized form." });
+      }
+      chosen = chosen.map((q, index) => ({ ...q, itemFingerprint: questionFingerprints[index] }));
+      if (domain) return res.status(400).json({ error: "A standardized form cannot be filtered to a single domain; its approved blueprint must be administered intact." });
+    } else {
+      if (![5, 10, 15, 20].includes(requestedCount)) return res.status(400).json({ error: "Choose 5, 10, 15 or 20 questions." });
+      const eligible = document.items.filter(q => isEligiblePracticeItem(q, ageBand, domain));
+      if (eligible.length < requestedCount) {
+        const scope = domain ? ` for ${domain}` : " across all domains";
+        return res.status(409).json({
+          error: `Only ${eligible.length} human-reviewed practice questions are currently available for ${ageBand}${scope}. ${requestedCount} are required for this session. Review more draft questions in Creator Studio or choose a shorter session.`,
+          available: eligible.length,
+          requested: requestedCount
+        });
+      }
+      chosen = selectBalancedItems(eligible, requestedCount, domain).map(q => shuffleOptionsKeepingKey(q));
+      if (chosen.length !== requestedCount) throw new Error("The practice blueprint could not fill the requested number of questions.");
     }
 
-    if (!ALLOWED_BANDS.includes(ageBand)) {
-      return res.status(400).json({ error: "Unsupported age band." });
-    }
-
-    if (domain && !ALLOWED_DOMAINS.includes(domain)) {
-      return res.status(400).json({ error: "Unsupported cognitive domain." });
-    }
-
-    if (!ALLOWED_DIFFICULTIES.includes(difficulty)) {
-      return res.status(400).json({ error: "Choose a supported difficulty." });
-    }
-
-    if (!Number.isInteger(count) || count < 5 || count > 20) {
-      return res.status(400).json({ error: "Question count must be between 5 and 20." });
-    }
-
-    const config = { age, ageBand, domain, difficulty, count };
-    const configHash = crypto
-      .createHash("sha256")
-      .update(JSON.stringify({ ...config, promptVersion: PROMPT_VERSION }))
-      .digest("hex");
-
-    const c = githubConfig();
-    const setPath = `${c.basePath}/${configHash}.json`;
-
-    let savedSet = await readSet(setPath);
-    let cacheStatus = "hit";
-
-    if (!savedSet || !Array.isArray(savedSet.items) || savedSet.items.length !== count) {
-      cacheStatus = "miss";
-
-      const generatedItems = await generateQuestionSet(config);
-
-      const newSet = {
-        schema_version: 1,
-        config_hash: configHash,
-        config,
-        prompt_version: PROMPT_VERSION,
-        model: process.env.GROQ_MODEL,
-        created_at: new Date().toISOString(),
-        items: generatedItems
-      };
-
-      savedSet = await saveSet(setPath, newSet);
-    }
-
-    // A unique order and encrypted answer key are created for each person's session.
-    const chosen = shuffle(savedSet.items).slice(0, count);
-
-    const sessionQuestions = chosen.map(q => ({
-      id: q.id,
-      domain: q.domain,
-      difficulty: q.difficulty,
-      prompt: q.prompt,
-      stimulus: q.stimulus || "",
-      options: q.options,
-      correct_index: q.correct_index,
-      rationale: q.rationale || "",
-      construct: q.construct || q.domain
-    }));
-
-    const sessionToken = seal({
-      exp: Date.now() + 60 * 60 * 1000,
-      config_hash: configHash,
-      questions: sessionQuestions
-    });
-
-    const safeQuestions = sessionQuestions.map(({ correct_index, rationale, ...q }) => q);
-
-    return res.status(200).json({
-      sessionToken,
-      age,
+    const sessionId = crypto.randomUUID();
+    const issuedAt = Date.now();
+    const sessionPayload = {
+      v: 3,
+      sessionId,
+      issuedAt,
+      exp: issuedAt + 60 * 60 * 1000,
+      mode,
+      iqEstimatorVersion: mode === "experimental_iq" ? "cognitra-3pl-eap-prototype-v1" : null,
       ageBand,
-      count: safeQuestions.length,
-      cacheStatus,
-      questions: safeQuestions,
-      notice: "AI-generated practice questions only. This session does not measure IQ."
-    });
+      ageMonths: exactAgeMonths,
+      requestedDomain: domain || "All domains",
+      formId: form?.id || null,
+      formVersion: form?.version || null,
+      administrationVersion: form?.administration_version || null,
+      normSetId,
+      itemIds: chosen.map(q => q.id),
+      bankUpdatedAt: document.updated_at || null,
+      questions: chosen.map(q => ({
+        id: q.id,
+        itemVersion: Number(q.item_version) || 1,
+        domain: q.domain,
+        difficulty: q.difficulty || "unrated",
+        construct: q.construct || q.domain,
+        prompt: q.prompt,
+        stimulus: q.stimulus || "",
+        options: q.options,
+        correct_index: q.correct_index,
+        rationale: q.rationale || "",
+        itemFingerprint: q.itemFingerprint || null,
+        irt_calibration: q.irt_calibration || null
+      }))
+    };
 
-  } catch (error) {
-    console.error("assessment-start error:", error);
-    return res.status(500).json({
-      error: error.message || "Could not start practice assessment."
+    if (mode === "standardized") {
+      await registerAssessmentSession({ sessionId, formId: form.id, formVersion: form.version, expiresAt: sessionPayload.exp });
+    }
+    const safeQuestions = sessionPayload.questions.map(({ correct_index, rationale, itemFingerprint, irt_calibration, ...q }) => q);
+    return res.status(200).json({
+      sessionId,
+      sessionToken: sealSession(sessionPayload),
+      mode,
+      iqEstimatorVersion: mode === "experimental_iq" ? "cognitra-3pl-eap-prototype-v1" : null,
+      ageBand,
+      count: chosen.length,
+      form: form ? { id: form.id, version: form.version, title: form.title || form.id } : null,
+      questions: safeQuestions,
+      blueprint: {
+        requestedDomain: mode === "standardized" ? "Published full form" : mode === "experimental_iq" ? "All five domains · 40-item experimental form" : domain || "All domains",
+        domainCounts: chosen.reduce((acc, q) => { acc[q.domain] = (acc[q.domain] || 0) + 1; return acc; }, {}),
+        difficultyCounts: chosen.reduce((acc, q) => { const key = String(q.difficulty || "unrated").toLowerCase(); acc[key] = (acc[key] || 0) + 1; return acc; }, {})
+      },
+      notice: mode === "standardized"
+        ? "Published fixed form. Follow the approved administration instructions and norm population restrictions."
+        : mode === "experimental_iq"
+          ? "40-item experimental IQ-style prototype. The number is based on provisional item parameters and a conventional prior, not empirical age norms. It is not a genuine or validated IQ score."
+          : "Reviewed practice items only. Content approval is not psychometric validation. No IQ score or percentile is calculated."
     });
+  } catch (error) {
+    return res.status(error.statusCode || 500).json({ error: error.message || "Could not start the assessment." });
   }
 }
