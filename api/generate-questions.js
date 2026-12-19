@@ -1,159 +1,84 @@
+import { creatorTokenFromRequest, verifyCreatorToken } from "../lib/security.js";
+import { mutateGitHubJson, questionBankPath, readGitHubJson } from "../lib/github-bank.js";
+import { generationConfig, GENERATION_PROMPT_VERSION, promptKey, validateGeneratedItems, validateGenerationInput } from "../lib/creator-generation.js";
 
-import crypto from "node:crypto";
+const warning = "Generated questions are unvalidated drafts. Human content review does not establish psychometric validity.";
+const cacheDirectory = process.env.GITHUB_QUESTION_SET_PATH || "data/question-sets";
 
-function verifyToken(token, secret) {
-  try {
-    const [data, signature] = token.split(".");
-    if (!data || !signature) return false;
+function cachePath(hash) { return `${cacheDirectory}/${hash}.json`; }
 
-    const expected = crypto
-      .createHmac("sha256", secret)
-      .update(data)
-      .digest();
-
-    const actual = Buffer.from(signature, "base64url");
-
-    if (actual.length !== expected.length) return false;
-    if (!crypto.timingSafeEqual(actual, expected)) return false;
-
-    const payload = JSON.parse(
-      Buffer.from(data, "base64url").toString()
-    );
-
-    return payload.role === "creator" &&
-           payload.exp > Date.now();
-  } catch {
-    return false;
+function validCache(document, configHash, config, count) {
+  if (document.items.length === 0) return false;
+  if (document.schema_version !== 2 || document.config_hash !== configHash ||
+      JSON.stringify(document.config) !== JSON.stringify(config) || document.prompt_version !== GENERATION_PROMPT_VERSION ||
+      document.model !== config.model || document.items.length !== count) {
+    throw new Error("The saved question set is corrupt or does not match this request. It was not reused.");
   }
+  const input = { ...config, domain: config.domain, ageBand: config.ageBand, count };
+  validateGeneratedItems(document.items, input);
+  return document.items;
 }
-
 export default async function handler(req, res) {
-  if (req.method !== "POST") {
-    return res.status(405).json({ error: "Method not allowed" });
-  }
+  res.setHeader("Cache-Control", "no-store, max-age=0");
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
+  if (!verifyCreatorToken(creatorTokenFromRequest(req))) return res.status(401).json({ error: "Creator session invalid or expired." });
+  if (!process.env.GROQ_API_KEY || !process.env.GROQ_MODEL) return res.status(503).json({ error: "Groq is not configured." });
 
-  const secret = process.env.CREATOR_SESSION_SECRET;
-  const token = (req.headers.authorization || "")
-    .replace(/^Bearer\s+/i, "");
+  let input;
+  try { input = validateGenerationInput(req.body); }
+  catch (error) { return res.status(400).json({ error: error.message }); }
 
-  if (!secret || !verifyToken(token, secret)) {
-    return res.status(401).json({ error: "Creator session invalid or expired." });
-  }
-
-  if (!process.env.GROQ_API_KEY || !process.env.GROQ_MODEL) {
-    return res.status(503).json({ error: "Groq is not configured." });
-  }
-
-  const { domain, ageBand, difficulty, count, instructions } =
-    req.body || {};
-
-  const domains = [
-    "Fluid reasoning",
-    "Knowledge",
-    "Quantitative reasoning",
-    "Visual-spatial processing",
-    "Working memory"
-  ];
-
-  if (!domains.includes(domain) || typeof ageBand !== "string") {
-    return res.status(400).json({ error: "Invalid assessment settings." });
-  }
-
-  const n = Math.max(3, Math.min(20, Number(count) || 10));
-
-  const system = `
-You are Cognitra's psychometric item-writing assistant.
-
-Create original cognitive assessment question drafts.
-
-Return ONLY valid JSON:
-{
-  "items": [
-    {
-      "id": "draft-01",
-      "domain": "Fluid reasoning",
-      "age_band": "13-17",
-      "difficulty": "medium",
-      "prompt": "Question text",
-      "options": ["A", "B", "C", "D"],
-      "correct_index": 0,
-      "rationale": "Explanation",
-      "construct": "What the item intends to measure",
-      "review_flags": []
-    }
-  ]
-}
-
-Requirements:
-- Original questions only.
-- One unambiguous correct answer.
-- Plausible distractors.
-- Age-appropriate language.
-- Clear explanations.
-- Avoid cultural bias.
-- Never copy proprietary test items.
-- Do not claim that generated questions are validated or normed.
-`;
-
-  const user = `
-Generate exactly ${n} questions.
-
-Domain: ${domain}
-Age group: ${ageBand}
-Difficulty: ${difficulty}
-Creator instructions: ${String(instructions || "").slice(0, 3000)}
-
-Return JSON only.
-`;
-
+  const { config: baseConfig, configHash } = generationConfig(input, process.env.GROQ_MODEL);
+  const config = { ...baseConfig };
+  let items;
+  let cacheHit = false;
+  let persistenceDetails = { savedCount: 0, duplicateCount: 0 };
   try {
-    const response = await fetch(
-      "https://api.groq.com/openai/v1/chat/completions",
-      {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          model: process.env.GROQ_MODEL,
-          temperature: 0.6,
-          max_tokens: 7000,
-          response_format: { type: "json_object" },
-          messages: [
-            { role: "system", content: system },
-            { role: "user", content: user }
-          ]
-        })
+    const cached = await readGitHubJson(cachePath(configHash));
+    if (cached.document.items.length) {
+      items = validCache(cached.document, configHash, config, input.count);
+      cacheHit = true;
+    }
+
+    if (!cacheHit) {
+      const system = `You are Cognitra's item-writing assistant. Write original, culturally fair cognitive practice question drafts. Return JSON with an items array. Every item must have prompt, exactly four distinct options, correct_index (integer 0–3), rationale, construct, and difficulty (easy, medium, hard). Do not claim validation or norming. Never copy proprietary test items.`;
+      const user = `Generate exactly ${input.count} items for domain ${input.domain}, age band ${input.ageBand}, with difficulty selection ${input.difficulty}. Creator instructions: ${input.instructions || "None"}. Return JSON only.`;
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 25000);
+      let response;
+      try {
+        response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+          method: "POST", signal: controller.signal,
+          headers: { Authorization: `Bearer ${process.env.GROQ_API_KEY}`, "Content-Type": "application/json" },
+          body: JSON.stringify({ model: process.env.GROQ_MODEL, temperature: 0.6, max_tokens: 7000, response_format: { type: "json_object" }, messages: [{ role: "system", content: system }, { role: "user", content: user }] })
+        });
+      } finally { clearTimeout(timer); }
+      if (!response.ok) return res.status(502).json({ error: "The question-generation service returned an error." });
+      const data = await response.json();
+      const result = JSON.parse(data.choices?.[0]?.message?.content || "{}");
+      items = validateGeneratedItems(result.items, input);
+      const cacheDocument = { schema_version: 2, config_hash: configHash, config, prompt_version: GENERATION_PROMPT_VERSION, model: process.env.GROQ_MODEL, created_at: new Date().toISOString(), items };
+      await mutateGitHubJson(cachePath(configHash), () => cacheDocument, "Cache Cognitra creator question set");
+    }
+
+    const bankResult = await mutateGitHubJson(questionBankPath(), bank => {
+      const existing = new Set(bank.items.map(item => item.id));
+      const prompts = new Set(bank.items.map(item => promptKey(item.prompt)));
+      let duplicateCount = 0;
+      const additions = [];
+      for (const item of items) {
+        const key = promptKey(item.prompt);
+        if (existing.has(item.id) || prompts.has(key)) { duplicateCount++; continue; }
+        existing.add(item.id); prompts.add(key); additions.push(item);
       }
-    );
+      bank.items.push(...additions);
+      persistenceDetails = { savedCount: additions.length, duplicateCount };
+      return additions.length ? bank : null;
+    }, "Save generated Cognitra draft questions");
 
-    const data = await response.json();
-
-    if (!response.ok) {
-      return res.status(502).json({
-        error: data.error?.message || "Groq request failed."
-      });
-    }
-
-    const result = JSON.parse(
-      data.choices[0].message.content
-    );
-
-    if (!Array.isArray(result.items)) {
-      throw new Error("Invalid question format");
-    }
-
-    return res.status(200).json({
-      status: "draft_for_review",
-      model: process.env.GROQ_MODEL,
-      items: result.items.slice(0, n),
-      warning: "These questions require human review and psychometric validation."
-    });
-
+    return res.status(200).json({ status: "draft_for_review", cache: cacheHit ? "hit" : "miss", saved_count: persistenceDetails.savedCount, duplicate_count: persistenceDetails.duplicateCount, total_count: bankResult.document.items.length, items, warning });
   } catch (error) {
-    return res.status(500).json({
-      error: "Question generation failed."
-    });
+    return res.status(502).json({ error: error.name === "AbortError" ? "Question generation timed out. Please retry." : error.message === "The GitHub JSON storage is not configured." ? error.message : "Could not validate or save the generated question set. No success was reported." });
   }
 }

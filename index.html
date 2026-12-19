@@ -207,8 +207,8 @@ async function generateSet(){
     });
     const d=await r.json();
     if(!r.ok)throw Error(d.error||'Generation failed');
-    out.textContent=JSON.stringify({status:d.status,saved_count:d.saved_count,duplicate_count:d.duplicate_count,total_count:d.total_count,warning:d.warning},null,2);
-    status.textContent=`Saved ${d.saved_count} new draft questions. They are NOT live. Review them below before approving for practice.`;
+    out.textContent=JSON.stringify({status:d.status,cache:d.cache,saved_count:d.saved_count,duplicate_count:d.duplicate_count,total_count:d.total_count,warning:d.warning},null,2);
+    status.textContent=`${d.cache==='hit'?'Reused the saved question set.':'Generated a new question set.'} Saved ${d.saved_count} new draft questions; ${d.duplicate_count} duplicates skipped. They are NOT live. Review them below before approving for practice.`;
     await loadQuestionBank();
   }catch(e){status.textContent='Error: '+e.message}
   finally{btn.disabled=false}
