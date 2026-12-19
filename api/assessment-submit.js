@@ -4,6 +4,7 @@ import iqNorms from "../data/iq-norms.json" with { type: "json" };
 import { calculateNormReferencedIQ } from "../lib/iq-scoring.js";
 import { consumeAssessmentSession } from "../lib/session-registry.js";
 import { estimateExperimentalIQ } from "../lib/experimental-iq.js";
+import { formatAIFeedback } from "../lib/feedback-format.js";
 
 function formatDuration(ms) {
   const seconds = Math.max(0, Math.round(ms / 1000));
@@ -36,7 +37,7 @@ async function createAIFeedback(summary) {
         messages: [
           {
             role: "system",
-            content: "Write cautious educational feedback about one short, unvalidated practice quiz. Use only the supplied raw counts and domain results. Do not estimate IQ, intelligence, giftedness, percentile, population rank, diagnosis, cognitive trait, or ability level. Do not infer that a domain strength or weakness is stable from a few questions. Explain that domain counts may be small. Give up to three practical study suggestions. Do not treat response time as processing speed or ability. Never claim the quiz is reliable, valid, normed, clinical, or official. Keep the tone clear, kind, specific, and concise."
+            content: "Write cautious educational feedback about one short, unvalidated practice quiz. Use only the supplied raw counts and domain results. Do not estimate IQ, intelligence, giftedness, percentile, population rank, diagnosis, cognitive trait, or ability level. Do not infer that a domain strength or weakness is stable from a few questions. Explain that domain counts may be small. Give up to three practical study suggestions. Do not treat response time as processing speed or ability. Never claim the quiz is reliable, valid, normed, clinical, or official. Keep the tone clear, kind, specific, and concise. Use plain text only: no Markdown, asterisks, heading markers, numbered lists or hyphen bullets. Use short labeled lines and bullets with the • character."
           },
           { role: "user", content: JSON.stringify(summary) }
         ]
@@ -44,7 +45,7 @@ async function createAIFeedback(summary) {
     });
     const data = await response.json().catch(() => ({}));
     if (!response.ok) return fallbackFeedback();
-    return data.choices?.[0]?.message?.content?.trim() || fallbackFeedback();
+    return formatAIFeedback(data.choices?.[0]?.message?.content) || fallbackFeedback();
   } catch {
     return fallbackFeedback();
   }

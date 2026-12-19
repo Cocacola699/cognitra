@@ -7,6 +7,7 @@ import assessmentStartHandler from "../api/assessment-start.js";
 import assessmentSubmitHandler from "../api/assessment-submit.js";
 import creatorAuthHandler from "../api/creator-auth.js";
 import { sealSession, verifyCreatorToken } from "../lib/security.js";
+import { formatAIFeedback } from "../lib/feedback-format.js";
 
 const secret = "api-lifecycle-test-secret-at-least-32-characters";
 function response() {
@@ -103,4 +104,29 @@ test("frontend inline JavaScript parses", () => {
   const script = html.match(/<script>([\s\S]*?)<\/script>/i)?.[1];
   assert.ok(script, "expected an inline application script");
   assert.doesNotThrow(() => new vm.Script(script, { filename: "index.html inline script" }));
+});
+
+test("AI feedback removes Markdown markers and preserves readable list structure", () => {
+  const source = "**Practice Quiz Feedback** - **Overall**: You scored 2/10. - **Domain Breakdown** - *Fluid reasoning*: 0/2. --- ### Practical Study Suggestions 1. **Increase practice** – Try more items.";
+  const formatted = formatAIFeedback(source);
+  assert.match(formatted, /Practice Quiz Feedback/);
+  assert.match(formatted, /• Overall:/);
+  assert.match(formatted, /• Fluid reasoning:/);
+  assert.match(formatted, /Practical Study Suggestions/);
+  assert.match(formatted, /• Increase practice/);
+  assert.doesNotMatch(formatted, /\*\*|\*|###|---|\b1\./);
+  assert.equal(formatAIFeedback("<img src=x onerror=alert(1)>"), "<img src=x onerror=alert(1)>");
+});
+
+test("assessment submit returns normalized AI feedback text", async t => {
+  takeEnv(t, { CREATOR_SESSION_SECRET: secret, GROQ_API_KEY: "test-key", GROQ_MODEL: "test-model" });
+  const previousFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response(JSON.stringify({ choices: [{ message: { content: "**Quiz summary** - **Overall**: 1/1 correct. --- ### Study ideas 1. **Review patterns**." } }] }), { status: 200 });
+  t.after(() => { globalThis.fetch = previousFetch; });
+  const questions = [{ id: "feedback-q", domain: "Fluid reasoning", difficulty: "easy", prompt: "Which option completes the pattern?", options: ["A", "B", "C", "D"], correct_index: 2, rationale: "C completes the sequence." }];
+  const sessionToken = sealSession({ v: 3, sessionId: crypto.randomUUID(), exp: Date.now() + 60_000, mode: "practice", ageBand: "13–17 years", questions });
+  const res = response();
+  await assessmentSubmitHandler({ method: "POST", headers: {}, body: { sessionToken, answers: { "feedback-q": 2 }, timings: {} } }, res);
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.body.aiFeedback, "Quiz summary\n• Overall: 1/1 correct.\nStudy ideas\n• Review patterns.");
 });
