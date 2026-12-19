@@ -1,0 +1,402 @@
+{
+  "schema_version": 2,
+  "config_hash": "fdc4ca7bddafb6268f79afa2c11c2e1527db67a9efbc0da86025fba02b4c94e5",
+  "config": {
+    "age": 9,
+    "ageBand": "9–12 years",
+    "domain": "",
+    "difficulty": "Balanced easy, medium and hard",
+    "count": 20,
+    "prompt_version": "cognitra-practice-v3",
+    "model": "openai/gpt-oss-20b"
+  },
+  "prompt_version": "cognitra-practice-v3",
+  "model": "openai/gpt-oss-20b",
+  "created_at": "2026-12-19T05:00:50.153Z",
+  "expires_at": "2026-12-26T05:00:50.153Z",
+  "answer_key_ciphertext": "YTmLbcBl-3Jd_Hc3De61PBoTqHLwaD81aL3y2Z0lGoQmlrQYUuqMYW18wVxD30BskRIrv_unnlshAS3OOFfFGliai7opfgQs1N_mXfzUsAZl4KdnQPxvsOQ0zlumNn6zAv1q_Br2202IdDgqUN3WAP5bDpeiyqPp-PLgTa9z5uv8xrASs2iESuNzNK_ytD3APLTjNOnhnhQ0WOtOKGPhdo3NCDYw9A4MvW2PoaC_eN_J4isXjRFEfhdV2Tu63zjuMXhzODq2k_-KCWTGMAUQDFYD7YemTEZIVr4nQNwu-04PsWE4lvDuVp_W5LaKgKlSfpGnMQ2itx8WDed46JBy9_CvjPV9CnS9y8n-akyqb0uQIQVFtq25Z735_w060iy29XppB1HZ4_VTmDDZrJ1pLOO-iMWgU7k13w0li0NiQubd87BzUBAjZy0zxNmY3MAedAXqh_ik9qx5cwFiH6VB3l3mMmlAuKFImtpki2gA_toHE56D3jLJTksjoFAY6-ayK3YrfoiEJaCcDj5IdJA96T7DQFdv4x_Rw3KmNJ3eLrAygqb_k0t_0ET0d1AIHJsd5xk1RanzHW-GNRPstXMSWSH0dtOQVzQUfBfLDi9sfUlFN8-JEgj5tM_y_hUAjPEXtZPfXd7QI-ojrp-xXXEGtePi77UTWg7UqyqUOpP9-PcUT59naXHOTI_KzcCWzankLb3k_czjWHGBmUC2EG3ZQMEpVJT3WMCiLwAPrNeXQrAWnqouR727uTlfl_8HF5P4YuWU7YoSS4-Y4ttGqICjKukXRKtgmr_sSmylG1Plq_MZr1MwUCc0meMGefQR6hNzOuCCap4kwiwzldrUGnZFoSO-9Wl3A6GyJJnlkekWajIoIX2g2Yj6agrPzICyey7ZOJD3ukheC_m5_vsdKeMdqM5crpHHURmb5-5ABv4OaG-GpKCOuftkO8qBBc6rm8Pv55nHuOfGJDrAAYhFx_Aa8N2UmJpTSHgM2Bf77O5g8qETpwvgdg0-1cA7b6xmoj1lzMImRp2ye7fH9yLE2EejRqcEEmKI0Ue_R0gMKaiqkZdEw7rqJaLHZZSShL2aLqFLW8J17i5v5Ae6kJ002UIpPnvggFKrw3-VqkOnYatPiUMZNdvx8FtqHGUk-p3PGYYexmO0ehwuKfJtRD8QQU4T18zibZgkta0mFyR3aWIO5qlq2lhN37ik4Wazw4lEZzw1AJLKobnHD-oU2jS-5l6Sm36wJIReY21YmWQIP-f9RLTfL2rW53ThCBUBza-iwMxz2Ee1TIeWgIYybLrMiWSxKQmgd3On6EMUyBMh4e4Tsxu0xfG-Omrj_SglxlWvnpSEkkYUjLJnj5w2njCh6Yyv6PGDNKQQATw4XIZlUewB2vKMlRitjBylLeCWsH6zKv9Ao_C34Ptf8O6gsQ0s0Fjng-1DhQ17d-GmIh5gmeV9RHvWciORVNSjvn89d0K47sfKH3JA-6KYkogmn2j5c7RljlAXSw4RUc4angk6mBa3Oq9AjI-2j2epfrweUu2-tzRpawZ-19rm3aSa9h0HNqoGgTsPcttKdm5gNu8M_MO921hwYQXq-y3JjHG5cUQZbu-LvjU09Z9xscdlqHR43zBn7s1jIv7tXpPsEPvEhacFo7bxDGUoVzdRWjoX-SIWSg0gkYI7qlz50NlxKcwrEREAf4bBg7uhjugh4ZMuNdNKoWtf3dFEMz4SpEMhby5GrGVBXyknm1RKUjEuz1i1koIsRlKHrKGtCQbY59CjgBg_yclRc8EZDe0frLRb5wNYpmfHial-YdWbwu1Pn8iH-AoFsMMUg0ZlLIKQgtVVffavHuGg2Kp5Hb-GUP2NElv9svoB6YyOh49KuBBx6XB4OL-Ci6MR_e1ujJafBRrPcUUBV08xV01TN6dEvfWaUydmtfWJoovf3AsrNiQUm1EciF4GHFW1XIm9yBk51l6wspkil3hS7FTeyyMhHm3c8lBIZ3JAf6uqPeDlOgUP89qM6JqUqyIkzpD8MCVVC8DVc5nRpECVVjq8LbN3rOlH0xSk6GeQzc_u2qNsNydT8GRo7SwJ--EbcBP4yvfIYd0uVhXctrvUX_Cz_Hiw6_dDPtBFssuTrPAgsIYJNMZ05cKHBincVLX9gb5EvFh3c8bDpzsGrdgN25zD8mdfZORbxiD38Iofc_MMiu2abBc_fnVu_UoDwAeicq9V6SsWzsMR2eAmb4NIEX-j3L1WbxtLHcj_da1mE25QgIBQoMY_VDcCqWe2Shyf--OEUhjZqgqt-ib2mRRSt47ecmko2et4cvKqbDfdFhJjBmUUOdFuPKNG9yLr_lWnzRhIJQr62qv9TYES2PmWUCLa__W8YklCOISLtjuBphVjXtsQn22h1uMyVSeYet8D5fuuHF5ndR1e3mtk0jYtqKBdM93FnEvsqZBsLPGZoeanoUC1k3AAqMABnp9nLDKfjwpA_-IuKbXcPpN_LBC5Ai6xr3Iu5ESPvM_DRRAAIgKKm6OpuZQOAPg58oHibN-MmyvC50TW7sFol2DLU3hEExGh4Q2WInnqTTm4_T-HZrOLuyLR0UZ_42_R_D9xFiMVVfGsrhaLFPtm6KHExclki7wfruIadffMMMXfEpADRb9sXtITFHrwTcm34R4A_QMjtHTLaUZhW-YiadumwdZhA8gZpClr-Aubjsqh-YiNL6ZOlVXi3DkXfAB-cTw6nuR6BAjwWcBQHHXX8NkOca0OmKhQX1KI",
+  "items": [
+    {
+      "id": "541e2827-947f-4231-a3b0-1fb0a3c46bce",
+      "domain": "Fluid reasoning",
+      "age_band": "9–12 years",
+      "difficulty": "easy",
+      "prompt": "Which shape comes next in the sequence: triangle, square, triangle, square, ___?",
+      "stimulus": "",
+      "options": [
+        "triangle",
+        "circle",
+        "square",
+        "hexagon"
+      ],
+      "construct": "Pattern recognition",
+      "review_flags": [],
+      "bank_status": "draft",
+      "psychometric_status": "unvalidated",
+      "generated_at": "2026-12-19T05:00:56.098Z"
+    },
+    {
+      "id": "de8f5bb9-5a22-4b6d-9e94-a4ec379b4974",
+      "domain": "Fluid reasoning",
+      "age_band": "9–12 years",
+      "difficulty": "easy",
+      "prompt": "If all Bloops are Razzles and some Razzles are Fizzles, can we say all Bloops are Fizzles?",
+      "stimulus": "",
+      "options": [
+        "Yes",
+        "No",
+        "Maybe",
+        "Can't tell"
+      ],
+      "construct": "Logical inference",
+      "review_flags": [],
+      "bank_status": "draft",
+      "psychometric_status": "unvalidated",
+      "generated_at": "2026-12-19T05:00:56.098Z"
+    },
+    {
+      "id": "01f73213-6cf6-4c30-957c-7ab76408b224",
+      "domain": "Fluid reasoning",
+      "age_band": "9–12 years",
+      "difficulty": "medium",
+      "prompt": "Which number fits best: 2, 5, 10, 17, ___?",
+      "stimulus": "",
+      "options": [
+        "26",
+        "28",
+        "30",
+        "32"
+      ],
+      "construct": "Sequence pattern",
+      "review_flags": [],
+      "bank_status": "draft",
+      "psychometric_status": "unvalidated",
+      "generated_at": "2026-12-19T05:00:56.098Z"
+    },
+    {
+      "id": "57167f5c-7803-4b47-ac73-1fc568f87d20",
+      "domain": "Fluid reasoning",
+      "age_band": "9–12 years",
+      "difficulty": "hard",
+      "prompt": "Which picture is the odd one out? Options: square, circle, triangle, rectangle.",
+      "stimulus": "",
+      "options": [
+        "square",
+        "circle",
+        "triangle",
+        "rectangle"
+      ],
+      "construct": "Shape comparison",
+      "review_flags": [],
+      "bank_status": "draft",
+      "psychometric_status": "unvalidated",
+      "generated_at": "2026-12-19T05:00:56.098Z"
+    },
+    {
+      "id": "def29546-9ab2-4642-b84e-8fa8ba73f9c5",
+      "domain": "Knowledge",
+      "age_band": "9–12 years",
+      "difficulty": "easy",
+      "prompt": "What is the capital of France?",
+      "stimulus": "",
+      "options": [
+        "Paris",
+        "London",
+        "Rome",
+        "Madrid"
+      ],
+      "construct": "Geography",
+      "review_flags": [],
+      "bank_status": "draft",
+      "psychometric_status": "unvalidated",
+      "generated_at": "2026-12-19T05:00:56.098Z"
+    },
+    {
+      "id": "6305bf63-3bd7-4e04-9e24-8689f1cb1e0f",
+      "domain": "Knowledge",
+      "age_band": "9–12 years",
+      "difficulty": "easy",
+      "prompt": "Which planet is known as the Red Planet?",
+      "stimulus": "",
+      "options": [
+        "Earth",
+        "Mars",
+        "Venus",
+        "Jupiter"
+      ],
+      "construct": "Astronomy",
+      "review_flags": [],
+      "bank_status": "draft",
+      "psychometric_status": "unvalidated",
+      "generated_at": "2026-12-19T05:00:56.098Z"
+    },
+    {
+      "id": "2defb206-c2d7-4c0c-ac72-f5c0cf876a56",
+      "domain": "Knowledge",
+      "age_band": "9–12 years",
+      "difficulty": "medium",
+      "prompt": "Which of these animals is a mammal?",
+      "stimulus": "",
+      "options": [
+        "Shark",
+        "Crocodile",
+        "Dolphin",
+        "Eagle"
+      ],
+      "construct": "Animal classification",
+      "review_flags": [],
+      "bank_status": "draft",
+      "psychometric_status": "unvalidated",
+      "generated_at": "2026-12-19T05:00:56.098Z"
+    },
+    {
+      "id": "54d1982a-ac03-4788-91bb-fabcc62b4f6b",
+      "domain": "Knowledge",
+      "age_band": "9–12 years",
+      "difficulty": "hard",
+      "prompt": "Who wrote the play 'Romeo and Juliet'?",
+      "stimulus": "",
+      "options": [
+        "Charles Dickens",
+        "William Shakespeare",
+        "Jane Austen",
+        "Mark Twain"
+      ],
+      "construct": "Literature",
+      "review_flags": [],
+      "bank_status": "draft",
+      "psychometric_status": "unvalidated",
+      "generated_at": "2026-12-19T05:00:56.098Z"
+    },
+    {
+      "id": "ea667615-3ee7-45e0-9101-6638c9425a3d",
+      "domain": "Quantitative reasoning",
+      "age_band": "9–12 years",
+      "difficulty": "easy",
+      "prompt": "What is 7 + 6?",
+      "stimulus": "",
+      "options": [
+        "12",
+        "13",
+        "14",
+        "15"
+      ],
+      "construct": "Basic arithmetic",
+      "review_flags": [],
+      "bank_status": "draft",
+      "psychometric_status": "unvalidated",
+      "generated_at": "2026-12-19T05:00:56.098Z"
+    },
+    {
+      "id": "4c60cb34-c857-4e30-9c38-5bdca3491bc6",
+      "domain": "Quantitative reasoning",
+      "age_band": "9–12 years",
+      "difficulty": "medium",
+      "prompt": "If a rectangle has length 8 cm and width 3 cm, what is its area?",
+      "stimulus": "",
+      "options": [
+        "24",
+        "11",
+        "15",
+        "32"
+      ],
+      "construct": "Area calculation",
+      "review_flags": [],
+      "bank_status": "draft",
+      "psychometric_status": "unvalidated",
+      "generated_at": "2026-12-19T05:00:56.099Z"
+    },
+    {
+      "id": "582d7f0b-a66c-4598-8f8d-f9c39d11c7cc",
+      "domain": "Quantitative reasoning",
+      "age_band": "9–12 years",
+      "difficulty": "medium",
+      "prompt": "What is the next number in the series: 4, 9, 16, 25, ___?",
+      "stimulus": "",
+      "options": [
+        "36",
+        "49",
+        "64",
+        "81"
+      ],
+      "construct": "Number patterns",
+      "review_flags": [],
+      "bank_status": "draft",
+      "psychometric_status": "unvalidated",
+      "generated_at": "2026-12-19T05:00:56.099Z"
+    },
+    {
+      "id": "0a7d7605-8242-48ad-8bf8-91c651491cd9",
+      "domain": "Quantitative reasoning",
+      "age_band": "9–12 years",
+      "difficulty": "hard",
+      "prompt": "A train travels 120 km in 2 hours. What is its speed in km/h?",
+      "stimulus": "",
+      "options": [
+        "40",
+        "50",
+        "60",
+        "70"
+      ],
+      "construct": "Speed calculation",
+      "review_flags": [],
+      "bank_status": "draft",
+      "psychometric_status": "unvalidated",
+      "generated_at": "2026-12-19T05:00:56.099Z"
+    },
+    {
+      "id": "88ea3a01-4bdb-464f-8759-f3f385c5dfc3",
+      "domain": "Visual-spatial processing",
+      "age_band": "9–12 years",
+      "difficulty": "easy",
+      "prompt": "Which shape is a regular hexagon?",
+      "stimulus": "",
+      "options": [
+        "6 equal sides and angles",
+        "4 equal sides",
+        "3 equal sides",
+        "8 equal sides"
+      ],
+      "construct": "Shape identification",
+      "review_flags": [],
+      "bank_status": "draft",
+      "psychometric_status": "unvalidated",
+      "generated_at": "2026-12-19T05:00:56.099Z"
+    },
+    {
+      "id": "e311242a-a369-4507-ba7e-dbf0ea0906cd",
+      "domain": "Visual-spatial processing",
+      "age_band": "9–12 years",
+      "difficulty": "medium",
+      "prompt": "Which of these 3D shapes has 6 faces?",
+      "stimulus": "",
+      "options": [
+        "Sphere",
+        "Cube",
+        "Cone",
+        "Cylinder"
+      ],
+      "construct": "3D shape recognition",
+      "review_flags": [],
+      "bank_status": "draft",
+      "psychometric_status": "unvalidated",
+      "generated_at": "2026-12-19T05:00:56.099Z"
+    },
+    {
+      "id": "2f6fe781-ef1b-461a-8419-f070ffc83f14",
+      "domain": "Visual-spatial processing",
+      "age_band": "9–12 years",
+      "difficulty": "medium",
+      "prompt": "If you rotate a square 90 degrees, how many distinct positions does it have?",
+      "stimulus": "",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "construct": "Rotational symmetry",
+      "review_flags": [],
+      "bank_status": "draft",
+      "psychometric_status": "unvalidated",
+      "generated_at": "2026-12-19T05:00:56.099Z"
+    },
+    {
+      "id": "c0bcca3b-9d9e-452b-8093-97bef3e0308b",
+      "domain": "Visual-spatial processing",
+      "age_band": "9–12 years",
+      "difficulty": "hard",
+      "prompt": "Which of these patterns can be folded into a cube? Options: cross shape net, net with 5 squares, net with 7 squares, net with 4 squares.",
+      "stimulus": "",
+      "options": [
+        "cross shape net",
+        "net with 5 squares",
+        "net with 7 squares",
+        "net with 4 squares"
+      ],
+      "construct": "Net folding",
+      "review_flags": [],
+      "bank_status": "draft",
+      "psychometric_status": "unvalidated",
+      "generated_at": "2026-12-19T05:00:56.099Z"
+    },
+    {
+      "id": "264c095b-1912-469d-9c5c-165322cab9fe",
+      "domain": "Working memory",
+      "age_band": "9–12 years",
+      "difficulty": "easy",
+      "prompt": "Remember the sequence: red, blue, green. Which color comes next?",
+      "stimulus": "",
+      "options": [
+        "yellow",
+        "purple",
+        "orange",
+        "pink"
+      ],
+      "construct": "Color sequence recall",
+      "review_flags": [],
+      "bank_status": "draft",
+      "psychometric_status": "unvalidated",
+      "generated_at": "2026-12-19T05:00:56.099Z"
+    },
+    {
+      "id": "661dac26-f791-447e-a03e-0eb578fc16ca",
+      "domain": "Working memory",
+      "age_band": "9–12 years",
+      "difficulty": "medium",
+      "prompt": "Recall the order of these numbers: 3, 7, 2, 9. Which number is second?",
+      "stimulus": "",
+      "options": [
+        "3",
+        "7",
+        "2",
+        "9"
+      ],
+      "construct": "Number order recall",
+      "review_flags": [],
+      "bank_status": "draft",
+      "psychometric_status": "unvalidated",
+      "generated_at": "2026-12-19T05:00:56.099Z"
+    },
+    {
+      "id": "ef0ab91b-3eec-4e54-af80-a4c461b9a0f7",
+      "domain": "Working memory",
+      "age_band": "9–12 years",
+      "difficulty": "hard",
+      "prompt": "You hear the phrase: 'The quick brown fox jumps over the lazy dog'. How many words are in the phrase?",
+      "stimulus": "",
+      "options": [
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "construct": "Word count recall",
+      "review_flags": [],
+      "bank_status": "draft",
+      "psychometric_status": "unvalidated",
+      "generated_at": "2026-12-19T05:00:56.099Z"
+    },
+    {
+      "id": "f5571b7d-4cf0-4c3c-abd2-877f08cce701",
+      "domain": "Working memory",
+      "age_band": "9–12 years",
+      "difficulty": "hard",
+      "prompt": "You are given the list: apple, banana, cherry, date, elderberry. Which fruit is third?",
+      "stimulus": "",
+      "options": [
+        "apple",
+        "banana",
+        "cherry",
+        "date"
+      ],
+      "construct": "Item position recall",
+      "review_flags": [],
+      "bank_status": "draft",
+      "psychometric_status": "unvalidated",
+      "generated_at": "2026-12-19T05:00:56.099Z"
+    }
+  ],
+  "source": "ai_generated",
+  "updated_at": "2026-12-19T05:00:56.196Z"
+}
