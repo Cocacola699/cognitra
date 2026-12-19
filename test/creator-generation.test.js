@@ -88,11 +88,9 @@ test("assessment start serves one shared cached practice set to matching users",
     if (String(url).startsWith("https://api.groq.com/")) {
       groqCalls++;
       if (groqCalls === 1) {
-        const malformed = structuredClone(generated);
-        malformed[0].options[1] = malformed[0].options[0];
-        return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify({ items: malformed }) } }] }), { status: 200 });
+        return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify({ items: generated.slice(0, 3) }) } }] }), { status: 200 });
       }
-      return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify({ items: generated }) } }] }), { status: 200 });
+      return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify({ items: generated.slice(3) }) } }] }), { status: 200 });
     }
     const path = decodeURIComponent(new URL(url).pathname.split("/contents/")[1] || "");
     if (options.method === "PUT") {

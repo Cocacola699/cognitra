@@ -104,7 +104,9 @@ async function practiceSetForConfig({ age, ageBand, domain, count, bankItems }) 
     const domainPrompt = domain || `All five domains (${DOMAINS.join(", ")}), distributed as evenly as possible`;
     const validationInput = { domain, ageBand, count };
     let lastValidationError;
+    let partialItems = null;
     for (let attempt = 0; attempt < 2; attempt++) {
+      const requestedCount = partialItems ? count - partialItems.length : count;
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 25000);
       let response;
@@ -116,8 +118,8 @@ async function practiceSetForConfig({ age, ageBand, domain, count, bankItems }) 
             model: process.env.GROQ_MODEL, temperature: attempt ? 0.2 : 0.5, max_tokens: 7000,
             response_format: { type: "json_object" },
             messages: [
-              { role: "system", content: `Create original, age-appropriate cognitive practice questions for Cognitra. They are unvalidated educational practice only, never IQ or diagnostic items. Return exactly the requested number as JSON {"items":[]}. Each item must contain domain (one exact string from: ${DOMAINS.join(" | ")}), prompt (string), options (array of exactly four distinct strings), correct_index (JSON integer 0, 1, 2, or 3), rationale (non-empty string), construct (string), difficulty (exactly easy, medium, or hard), and age_band (exactly ${JSON.stringify(ageBand)}). Never omit domain or age_band. Do not use a combined label such as Mixed domains. Spread difficulties across the set as evenly as possible. Use clear language, avoid culturally specific knowledge unless Knowledge is selected, and never copy proprietary items. Return JSON only.` },
-              { role: "user", content: `Generate exactly ${count} items for age ${age}, age band ${JSON.stringify(ageBand)}, domain selection: ${domainPrompt}. Difficulty: ${PRACTICE_DIFFICULTY}.${attempt ? ` Your previous response failed validation (${lastValidationError.message}). Correct every issue and return a complete replacement set.` : ""}` }
+              { role: "system", content: `Create original, age-appropriate cognitive practice questions for Cognitra. These are unvalidated educational practice only, never IQ or diagnostic items. Return exactly the requested number as JSON {"items":[]}. Each item must have domain (one exact string: ${DOMAINS.join(" | ")}), prompt (string), options (exactly four distinct short strings), correct_index (JSON integer 0, 1, 2, or 3), rationale (one concise sentence), construct (short string), difficulty (easy, medium, or hard), and age_band (exactly ${JSON.stringify(ageBand)}). Never omit domain or age_band. No combined domain labels. Keep prompts, options and rationales concise so every requested item fits. Spread domains and difficulty evenly. Avoid culturally specific knowledge unless Knowledge is selected. Never copy proprietary items. JSON only.` },
+              { role: "user", content: `${partialItems ? `The previous response contained ${partialItems.length} usable slots out of ${count}; now generate only the remaining ${requestedCount} additional questions. ` : `Generate exactly ${requestedCount} items. `}Age ${age}, age band ${JSON.stringify(ageBand)}, domain selection: ${domainPrompt}. Difficulty: ${PRACTICE_DIFFICULTY}.${attempt && lastValidationError ? ` Previous validation issue: ${lastValidationError.message}. Correct it.` : ""}` }
             ]
           })
         });
@@ -131,8 +133,18 @@ async function practiceSetForConfig({ age, ageBand, domain, count, bankItems }) 
       let result;
       try { result = JSON.parse(data.choices?.[0]?.message?.content || "{}"); }
       catch { lastValidationError = new Error("the response was not valid JSON"); continue; }
+      if (!partialItems && Array.isArray(result.items) && result.items.length > 0 && result.items.length < count) {
+        partialItems = result.items;
+        lastValidationError = new Error(`only ${partialItems.length} of ${count} questions were returned`);
+        continue;
+      }
       try {
-        items = validateGeneratedItems(result.items, validationInput);
+        if (partialItems) {
+          const additional = validateGeneratedItems(result.items, { ...validationInput, count: requestedCount });
+          items = validateGeneratedItems([...partialItems, ...additional], validationInput);
+        } else {
+          items = validateGeneratedItems(result.items, validationInput);
+        }
         lastValidationError = null;
         break;
       } catch (error) { lastValidationError = error; }
